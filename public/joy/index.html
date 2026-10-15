@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineVerse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b16;color:white;font-family:Arial,sans-serif}
+header{padding:18px;text-align:center;background:#11172b}
+h1{margin:0;color:#8ba7ff}
+header p{color:#b8c2e5;margin-bottom:0}
+main{max-width:950px;margin:auto;padding:14px}
+.panel{background:#11172b;border:1px solid #293454;border-radius:14px;padding:14px;margin-bottom:16px}
+h2{font-size:20px;margin:4px 0 12px}
+canvas{width:100%;height:190px;display:block;background:#050814;border-radius:10px}
+input,select,button{width:100%;padding:12px;margin:5px 0;border-radius:9px;border:1px solid #354365;font-size:15px}
+input,select{background:#0b1020;color:white}
+button{background:#536df0;color:white;font-weight:bold;border:0;cursor:pointer}
+#movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.movie{padding:13px;background:#171f37;border:1px solid #303d61;border-radius:10px;cursor:pointer;min-height:75px}
+.movie.active{border:2px solid #91a8ff;background:#25345c}
+.movie small{display:block;color:#b5c1e6;margin-top:7px}
+#status{color:#b5c1e6;font-size:14px;overflow-wrap:anywhere}
+@media(min-width:650px){#movies{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 CineVerse</h1>
+<p>Discover movies from around the world</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>🌌 Solar System</h2>
+<canvas id="space"></canvas>
+</section>
+
+<section class="panel">
+<h2>Video Player</h2>
+<p>Select a movie to watch</p>
+<div id="selectedTitle">No movie selected</div>
+<button id="openChrome">🌐 Open Video in Chrome</button>
+<p id="status">Choose a movie below, then open its search in Chrome.</p>
+</section>
+
+<section class="panel">
+<h2>🔎 Search Movies</h2>
+<input id="search" placeholder="Search movie name...">
+<select id="language">
+<option value="All">All languages</option>
+<option>Hindi</option><option>English</option>
+<option>Assamese</option><option>Bengali</option>
+<option>Tamil</option><option>Telugu</option>
+<option>Malayalam</option><option>Kannada</option>
+<option>Japanese</option><option>Chinese</option>
+<option>Korean</option><option>Spanish</option>
+<option>Arabic</option><option>Marathi</option>
+</select>
+<div id="movies"></div>
+</section>
+</main>
+
+<script>
+const list=[
+["Interstellar","English"],["Dangal","Hindi"],["3 Idiots","Hindi"],
+["Hanuman Ansh","Hindi"],["RRR","Telugu"],["Kantara","Kannada"],
+["Aamis","Assamese"],["Mission China","Assamese"],
+["Your Name","Japanese"],["Spirited Away","Japanese"],
+["Ne Zha","Chinese"],["The Wandering Earth","Chinese"],
+["Parasite","Korean"],["Train to Busan","Korean"],
+["The Intouchables","French"],["The Message","Arabic"],
+["Chander Pahar","Bengali"],["Bhool Bhulaiyaa 3","Hindi"],
+["Pushpa","Telugu"],["Premalu","Malayalam"]
+];
+let selected="";
+const movies=document.getElementById("movies");
+const search=document.getElementById("search");
+const language=document.getElementById("language");
+
+function render(){
+ movies.innerHTML="";
+ const q=search.value.trim().toLowerCase();
+ list.filter(m=>(language.value==="All"||m[1]===language.value)&&
+ (m[0].toLowerCase().includes(q)))
+ .forEach(m=>{
+  const card=document.createElement("div");
+  card.className="movie"+(selected===m[0]?" active":"");
+  card.innerHTML="<strong></strong><small></small>";
+  card.querySelector("strong").textContent=m[0];
+  card.querySelector("small").textContent=m[1];
+  card.onclick=()=>{
+   selected=m[0];
+   document.getElementById("selectedTitle").textContent="Selected: "+selected;
+   document.getElementById("status").textContent="Selected! Tap Open Video in Chrome.";
+   render();
+  };
+  movies.appendChild(card);
+ });
+ if(!movies.children.length) movies.textContent="No movies found.";
+}
+search.addEventListener("input",render);
+language.addEventListener("change",render);
+
+document.getElementById("openChrome").onclick=()=>{
+ if(!selected){
+  document.getElementById("status").textContent="Please select a movie first.";
+  return;
+ }
+ const url="https://www.youtube.com/results?search_query="+
+ encodeURIComponent(selected+" official movie");
+ document.getElementById("status").textContent=
+ "Opening search for "+selected+". Full movie availability depends on the results.";
+ window.location.href=
+ "intent://www.youtube.com/results?search_query="+
+ encodeURIComponent(selected+" official movie")+
+ "#Intent;scheme=https;package=com.android.chrome;end";
+};
+
+render();
+
+// Animated Solar System
+const canvas=document.getElementById("space");
+const ctx=canvas.getContext("2d");
+let angle=0;
+const planets=[
+ {name:"Mercury",r:25,size:3,color:"#aaa"},
+ {name:"Venus",r:42,size:5,color:"#d8b17a"},
+ {name:"Earth",r:60,size:5,color:"#4c9cff"},
+ {name:"Mars",r:77,size:4,color:"#e66b4e"},
+ {name:"Jupiter",r:99,size:9,color:"#d8ad85"},
+ {name:"Saturn",r:122,size:7,color:"#e7d39a"}
+];
+function draw(){
+ const dpr=window.devicePixelRatio||1;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ const scale=Math.min(1,(w-24)/280,(h-20)/260);
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(scale,scale);
+ for(let i=0;i<45;i++){
+  const x=((i*73)%300)-150,y=((i*47)%240)-120;
+  ctx.fillStyle="#fff";ctx.fillRect(x,y,1,1);
+ }
+ const sun=ctx.createRadialGradient(0,0,2,0,0,20);
+ sun.addColorStop(0,"#fff5a0");sun.addColorStop(1,"#ff7b20");
+ ctx.fillStyle=sun;ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
+ planets.forEach((p,i)=>{
+  ctx.strokeStyle="#35415c";ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.stroke();
+  const a=angle/(i+1)+i*1.7;
+  const x=Math.cos(a)*p.r,y=Math.sin(a)*p.r;
+  ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
+  if(p.name==="Saturn"){
+   ctx.strokeStyle="#e7d39a";ctx.beginPath();
+   ctx.ellipse(x,y,11,4,-.3,0,Math.PI*2);ctx.stroke();
+  }
+ });
+ ctx.restore();angle+=0.008;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

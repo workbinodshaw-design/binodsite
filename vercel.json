@@ -10,6 +10,8 @@
       ],
       "destination": "/growth-landing.html"
     },
+    { "source": "/joy", "destination": "/joy.html" },
+    { "source": "/joy/(.*)", "destination": "/joy.html" },
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
