@@ -87,7 +87,7 @@ const AboutRunFestPage = () => {
           
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '40px' }}>
              {[
-               { name: 'Binod Shaw', role: 'Founder & Event Director', desc: 'Leads the vision, planning, technology and execution of RunFest while ensuring a seamless participant experience from start to finish.' },
+               { name: 'RunFest Committee', role: 'Event Operations & Tech', desc: 'Leads the vision, planning, technology and execution of RunFest while ensuring a seamless participant experience from start to finish.' },
                { name: 'Mithinga Boro', role: 'Head of Business Development', desc: 'Leads partnerships, business development and strategic collaborations to help expand RunFest and build long-term relationships with communities and organizations.' }
              ].map((leader, i) => (
                <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={revealUp} transition={{ delay: i * 0.1 }} style={{ backgroundColor: '#FFFFFF', borderRadius: '24px', padding: '40px', border: '1px solid #E5E7EB', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -214,8 +214,8 @@ const AboutRunFestPage = () => {
 
          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'center', gap: isMobile ? '20px' : '60px' }}>
             <div>
-              <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 600, fontSize: '16px', color: '#111827' }}>Binod Shaw</div>
-              <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '14px', color: '#6B7280' }}>Founder & Event Director</div>
+              <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 600, fontSize: '16px', color: '#111827' }}>RunFest Committee</div>
+              <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '14px', color: '#6B7280' }}>Event Operations & Tech</div>
             </div>
             <div>
               <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 600, fontSize: '16px', color: '#111827' }}>Mithinga Boro</div>

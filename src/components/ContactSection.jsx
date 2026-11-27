@@ -9,7 +9,7 @@ const ContactSection = () => {
       <p>Let's discuss how AI and modern web technology can help you scale.</p>
       
       <div className="contact-buttons" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', gap: '1.5rem', marginTop: '2rem' }}>
-        <a href="mailto:work.binodshaw@gmail.com" className="btn btn-primary" style={{ textDecoration: 'none', padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
+        <a href="mailto:support@castflow.in" className="btn btn-primary" style={{ textDecoration: 'none', padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
           Start a Project
         </a>
         <Link to="/contact" className="btn btn-secondary" style={{ textDecoration: 'none', padding: '1rem 2.5rem', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>

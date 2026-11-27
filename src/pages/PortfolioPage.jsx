@@ -29,7 +29,7 @@ const PortfolioPage = () => {
       icon: <Cpu size={40} color="#10B981" />,
       tags: ['React', 'Gemini AI', 'Health Tech'],
       color: 'rgba(16, 185, 129, 0.1)',
-      url: 'https://workbinodshaw-design.github.io/HEATHtrack/'
+      url: '#'
     },
     {
       id: 12,
@@ -47,7 +47,7 @@ const PortfolioPage = () => {
       icon: <ExternalLink size={40} color="#00C9FF" />,
       tags: ['Web Design', 'UI/UX', 'Interactive'],
       color: 'rgba(0, 201, 255, 0.1)',
-      url: 'https://workbinodshaw-design.github.io/waterPark-demo/'
+      url: '#'
     },
     {
       id: 0,
@@ -183,48 +183,48 @@ const PortfolioPage = () => {
           <div style={{ position: 'relative', zIndex: 1, maxWidth: '800px', margin: '0 auto' }}>
             <div className="badge" style={{ margin: '0 auto 2rem auto', display: 'inline-flex' }}>
               <div className="badge-dot"></div>
-              CSE STUDENT • AUTOMATION EXPERT
+              DIGITAL AGENCY • AUTOMATION EXPERTS
             </div>
             <h1 style={{ fontSize: '4rem', fontWeight: '800', lineHeight: '1.1', marginBottom: '1.5rem', letterSpacing: '-1px' }}>
-              Hi, I'm <span className="gradient-text">Binod Shaw</span>
+              Welcome to <span className="gradient-text">CastFlow</span>
             </h1>
             <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)', marginBottom: '3rem', maxWidth: '600px', margin: '0 auto 3rem auto' }}>
-              I build intelligent web applications and automated systems that eliminate manual work.
+              We build intelligent web applications and automated systems that eliminate manual work.
             </p>
           </div>
         </section>
 
-        {/* 2. ABOUT ME SECTION */}
+        {/* 2. ABOUT SECTION */}
         <section style={{ padding: '4rem 2rem', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '2rem' : '4rem', alignItems: 'center' }}>
             <div style={{ flex: '1 1 auto', width: '100%', maxWidth: '400px', display: 'flex', justifyContent: 'center' }}>
               <div style={{ position: 'relative' }}>
                 <div style={{ position: 'absolute', inset: '-15px', background: 'linear-gradient(45deg, #8A2BE2, #FF7F50)', borderRadius: '4px', opacity: 0.5, filter: 'blur(20px)' }}></div>
                 <img 
-                  src="/binod-profile.png" 
-                  alt="Binod Shaw" 
+                  src="/ai_automation_concept.png" 
+                  alt="CastFlow AI Automation" 
                   style={{ width: '100%', maxWidth: '450px', height: '500px', objectFit: 'cover', borderRadius: '4px', position: 'relative', zIndex: 1, border: '1px solid rgba(255,255,255,0.1)' }}
                 />
                 <div className="glass" style={{ position: 'absolute', bottom: '-20px', right: '-20px', zIndex: 2, padding: '1.5rem', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '1rem', border: '1px solid rgba(138,43,226,0.3)' }}>
                   <Cpu color="#8A2BE2" size={32} />
                   <div>
                     <h4 style={{ margin: 0, fontSize: '1.1rem' }}>AI Automation</h4>
-                    <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Specialist</p>
+                    <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Specialists</p>
                   </div>
                 </div>
               </div>
             </div>
             
             <div style={{ flex: '1 1 auto', width: '100%' }}>
-              <h2 style={{ fontSize: isMobile ? '1.5rem' : '2.5rem', marginBottom: '1.5rem' }}>About Me</h2>
+              <h2 style={{ fontSize: isMobile ? '1.5rem' : '2.5rem', marginBottom: '1.5rem' }}>About CastFlow</h2>
               <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                I am currently a student at the <strong style={{ color: 'var(--text-primary)' }}>Central Institute of Technology Kokrajhar (CITK)</strong>, studying <strong style={{ color: 'var(--text-primary)' }}>Computer Science and Engineering (CSE)</strong>. 
+                CastFlow is a high-impact digital agency delivering forward-thinking digital solutions. We specialize in high-performance <strong style={{ color: 'var(--text-primary)' }}>Web Design & Development</strong> and intelligent <strong style={{ color: 'var(--text-primary)' }}>AI Automation</strong>.
               </p>
               <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                While academia gives me a strong theoretical foundation, my true passion lies in building practical, high-impact digital solutions. I specialize in <strong style={{ color: 'var(--text-primary)' }}>Web Design & Development</strong> and <strong style={{ color: 'var(--text-primary)' }}>AI Automation</strong>.
+                Our mission is to help modern businesses operate at lightning speed by connecting bespoke frontend experiences with autonomous backend workflows.
               </p>
               <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '2.5rem' }}>
-                I love finding bottlenecks in workflows and writing scripts, bots, and applications to completely automate them. From social media engagement bots to intelligent email parsers, if a process is repetitive, I can automate it.
+                From custom customer portals and high-converting marketing funnels to smart workflow bots and intelligent data parsers, we build technology that scales with your ambition.
               </p>
               
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>

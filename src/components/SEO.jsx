@@ -3,8 +3,8 @@ import { Helmet } from 'react-helmet-async';
 
 const SEO = ({ title, description, keywords, url }) => {
   const siteName = "CastFlow";
-  const defaultDescription = "CastFlow is a premier Digital Marketing and AI Automation Agency founded by Binod Shaw. We build high-performance web applications, automate business workflows, and develop autonomous AI systems that drive growth globally.";
-  const defaultKeywords = "Digital Marketing Agency, AI Automation Services, React Developer India, Binod Shaw, Custom CRM Development, AI Agent Developer, n8n Automation, Make.com Expert, Full Stack Web Development";
+  const defaultDescription = "CastFlow is a premier Digital Marketing and AI Automation Agency. We build high-performance web applications, automate business workflows, and develop autonomous AI systems that drive growth globally.";
+  const defaultKeywords = "Digital Marketing Agency, AI Automation Services, React Developer India, Custom CRM Development, AI Agent Developer, n8n Automation, Make.com Expert, Full Stack Web Development";
 
   const seoTitle = title ? `${title} | ${siteName}` : siteName;
   const seoDescription = description || defaultDescription;
@@ -19,34 +19,10 @@ const SEO = ({ title, description, keywords, url }) => {
     "url": "https://www.castflow.in",
     "logo": "https://www.castflow.in/logo.png",
     "description": seoDescription,
-    "founder": {
-      "@type": "Person",
-      "name": "Binod Shaw",
-      "jobTitle": "Founder & CEO"
-    },
     "sameAs": [
       "https://www.linkedin.com/company/castflow",
       "https://twitter.com/castflow"
     ]
-  };
-
-  // Person Schema for Binod Shaw (Founder Knowledge Graph)
-  const schemaPersonJSONLD = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Binod Shaw",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "CastFlow"
-    },
-    "url": "https://www.castflow.in",
-    "image": "https://www.castflow.in/binod-profile.png",
-    "sameAs": [
-      "https://github.com/workbinodshaw-design",
-      "https://www.linkedin.com/in/binodshaw"
-    ],
-    "description": "Binod Shaw is the Founder and CEO of CastFlow, a Digital Marketing and AI Automation Agency. He is a full-stack developer, AI automation expert, and tech entrepreneur."
   };
 
   // Professional Service / Agency Schema for SEO
@@ -92,7 +68,7 @@ const SEO = ({ title, description, keywords, url }) => {
   };
 
   // Combine schemas
-  const schemas = [schemaOrgJSONLD, schemaPersonJSONLD, schemaServiceJSONLD];
+  const schemas = [schemaOrgJSONLD, schemaServiceJSONLD];
 
   return (
     <Helmet>
@@ -100,7 +76,7 @@ const SEO = ({ title, description, keywords, url }) => {
       <title>{seoTitle}</title>
       <meta name="description" content={seoDescription} />
       <meta name="keywords" content={seoKeywords} />
-      <meta name="author" content="Binod Shaw" />
+      <meta name="author" content="CastFlow" />
       <link rel="canonical" href={canonicalUrl} />
 
       {/* OpenGraph tags (for Facebook, LinkedIn, etc.) */}

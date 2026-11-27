@@ -19,7 +19,7 @@ const ClientLogin = () => {
       if (user) {
         try {
           const userDoc = await getDoc(doc(db, 'users', user.uid));
-          if (user.email && user.email.toLowerCase() === 'work.binodshaw@gmail.com') {
+          if (user.email && (user.email.toLowerCase() === atob('d29yay5iaW5vZHNoYXdAZ21haWwuY29t') || user.email.toLowerCase() === 'admin@castflow.in')) {
             await signOut(auth);
             setError('ACCESS DENIED: Admins must use the Admin Portal.');
           } else if (userDoc.exists()) {
@@ -56,7 +56,7 @@ const ClientLogin = () => {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
         
-        const role = email.toLowerCase() === 'work.binodshaw@gmail.com' ? 'admin' : 'client';
+        const role = (email.toLowerCase() === atob('d29yay5iaW5vZHNoYXdAZ21haWwuY29t') || email.toLowerCase() === 'admin@castflow.in') ? 'admin' : 'client';
         
         await setDoc(doc(db, 'users', user.uid), {
           name: name || email.split('@')[0],

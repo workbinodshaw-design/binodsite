@@ -15,7 +15,7 @@ const ProjectsPage = () => {
       shortName: 'HealthTrack',
       description: 'A full-featured personal health tracking app running entirely in the browser. Features Gemini AI analysis, smart calorie auto-fill, water tracking, medication reminders, and a gamification system with XP & levels.',
       tags: ['React', 'Gemini AI', 'Local Storage'],
-      liveUrl: 'https://workbinodshaw-design.github.io/HEATHtrack/',
+      liveUrl: '#',
       githubUrl: '#',
       bgColor: 'linear-gradient(135deg, #10B981 0%, #047857 100%)',
       image: 'project-healthtrack.jpg'
@@ -48,7 +48,7 @@ const ProjectsPage = () => {
       shortName: 'Resort Demo',
       description: 'A luxurious and immersive web experience for a premium resort. Features stunning imagery, smooth animations, and an elegant booking interface.',
       tags: ['Web Design', 'UI/UX', 'Animations'],
-      liveUrl: 'https://workbinodshaw-design.github.io/DEMO-RESORT/',
+      liveUrl: '#',
       githubUrl: '#',
       bgColor: 'linear-gradient(135deg, #232526 0%, #414345 100%)',
       image: 'project-resort.jpg'
@@ -59,7 +59,7 @@ const ProjectsPage = () => {
       shortName: 'Water Park',
       description: 'A vibrant and engaging web experience for a water park. Features dynamic layouts, refreshing design elements, and interactive booking sections.',
       tags: ['Web Design', 'UI/UX', 'Animations'],
-      liveUrl: 'https://workbinodshaw-design.github.io/waterPark-demo/',
+      liveUrl: '#',
       githubUrl: '#',
       bgColor: 'linear-gradient(135deg, #00C9FF 0%, #92FE9D 100%)',
       image: 'project-waterpark.jpg'

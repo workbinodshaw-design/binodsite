@@ -79,7 +79,7 @@ const InteractiveDemo = () => {
               <div className="ig-profile-pic">
                 <Bot size={16} color="#fff" />
               </div>
-              <div className="ig-username">binodshaw_agency</div>
+              <div className="ig-username">castflow_agency</div>
             </div>
             
             <div className="ig-post-image flex-center">
@@ -98,7 +98,7 @@ const InteractiveDemo = () => {
 
             <div className="ig-comments-section">
               <div className="ig-caption">
-                <strong>binodshaw_agency</strong> We just unlocked a massive new AI automation strategy. Drop a comment to get it!
+                <strong>castflow_agency</strong> We just unlocked a massive new AI automation strategy. Drop a comment to get it!
               </div>
               {comments.map((c, i) => (
                 <div key={i} className="ig-comment">
@@ -158,7 +158,7 @@ const InteractiveDemo = () => {
               <div className="ig-profile-pic small" style={{ marginLeft: '10px' }}>
                 <Bot size={14} color="#fff" />
               </div>
-              <div className="ig-username" style={{ marginLeft: '10px' }}>binodshaw_agency</div>
+              <div className="ig-username" style={{ marginLeft: '10px' }}>castflow_agency</div>
             </div>
 
             <div className="dm-chat-area">

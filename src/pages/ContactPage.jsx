@@ -317,7 +317,7 @@ const ContactPage = () => {
                 <span style={{ fontSize: '1.05rem', fontWeight: 600 }}>WhatsApp Us</span>
               </ProtectedWhatsAppLink>
 
-              <a href="mailto:work.binodshaw@gmail.com" style={{ display: 'flex', alignItems: 'center', gap: '1rem', textDecoration: 'none', color: '#1A1A1A', padding: '1rem', background: '#f5f5f5', borderRadius: '16px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.background = '#e8e8e8'} onMouseOut={(e) => e.currentTarget.style.background = '#f5f5f5'}>
+              <a href="mailto:support@castflow.in" style={{ display: 'flex', alignItems: 'center', gap: '1rem', textDecoration: 'none', color: '#1A1A1A', padding: '1rem', background: '#f5f5f5', borderRadius: '16px', transition: 'background 0.2s' }} onMouseOver={(e) => e.currentTarget.style.background = '#e8e8e8'} onMouseOut={(e) => e.currentTarget.style.background = '#f5f5f5'}>
                 <div style={{ background: '#1A73E8', width: '40px', height: '40px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Mail size={20} color="#fff" />
                 </div>

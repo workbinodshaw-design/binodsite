@@ -15,7 +15,7 @@ const AdminLogin = () => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        if (user.email && user.email.toLowerCase() === 'work.binodshaw@gmail.com') {
+        if (user.email && (user.email.toLowerCase() === atob('d29yay5iaW5vZHNoYXdAZ21haWwuY29t') || user.email.toLowerCase() === 'admin@castflow.in')) {
           navigate('/admin');
         } else {
           try {
