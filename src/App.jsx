@@ -20,6 +20,7 @@ const TermsOfService = React.lazy(() => import('./pages/TermsOfService'));
 const RefundPolicy = React.lazy(() => import('./pages/RefundPolicy'));
 const RunFestPage = React.lazy(() => import('./pages/RunFestPage'));
 const AboutRunFestPage = React.lazy(() => import('./pages/AboutRunFestPage'));
+const MetaAdsPage = React.lazy(() => import('./pages/MetaAdsPage'));
 
 const AdminLogin = React.lazy(() => import('./pages/AdminLogin'));
 const TeamLogin = React.lazy(() => import('./pages/TeamLogin'));
@@ -217,6 +218,28 @@ function App() {
     <Router basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <AnalyticsTracker />
+      <MainAppLayout />
+    </Router>
+  );
+}
+
+function MainAppLayout() {
+  const location = useLocation();
+  const isStandaloneLanding = location.pathname === '/meta-ads' || location.pathname === '/meta-ads/';
+
+  if (isStandaloneLanding) {
+    return (
+      <React.Suspense fallback={<LoadingFallback />}>
+        <Routes>
+          <Route path="/meta-ads" element={<MetaAdsPage />} />
+          <Route path="/meta-ads/" element={<MetaAdsPage />} />
+        </Routes>
+      </React.Suspense>
+    );
+  }
+
+  return (
+    <>
       <ScrollReveal />
       <Navbar />
       
@@ -227,7 +250,7 @@ function App() {
       <Footer />
       {/* Global AI Agent Widget */}
       <AiAgentWidget />
-    </Router>
+    </>
   );
 }
 
