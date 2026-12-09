@@ -412,7 +412,30 @@
 }
 
 .clutch-form-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
   margin-bottom: 18px;
+}
+
+.clutch-form-visual {
+  flex-shrink: 0;
+  width: 82px;
+  height: 82px;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  transform: rotate(3deg);
+  transition: transform 0.2s ease;
+}
+
+.clutch-form-card:hover .clutch-form-visual {
+  transform: rotate(0deg) translateY(-2px);
 }
 
 .clutch-form-card__head h2 {

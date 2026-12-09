@@ -346,8 +346,23 @@ const MetaAdsPage = () => {
               ) : (
                 <>
                   <div className="clutch-form-card__head">
-                    <h2>Get Your Free Ad Audit</h2>
-                    <p>Drop your details below and get a custom Meta Ads &amp; funnel plan.</p>
+                    <div>
+                      <h2>Get Your Free Ad Audit</h2>
+                      <p>Drop your details below and get a custom Meta Ads &amp; funnel plan.</p>
+                    </div>
+                    <div className="clutch-form-visual" aria-hidden="true">
+                      <svg viewBox="0 0 72 72" width="68" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="8" width="44" height="54" rx="7" fill="#fffdf0" stroke="#311718" strokeWidth="2.5" />
+                        <rect x="21" y="4" width="22" height="8" rx="4" fill="#e9ac10" stroke="#311718" strokeWidth="2" />
+                        <path d="M18 24l4 4 7-7" stroke="#e02225" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <rect x="33" y="23" width="14" height="3.5" rx="1.75" fill="#311718" />
+                        <path d="M18 36l4 4 7-7" stroke="#e02225" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <rect x="33" y="35" width="14" height="3.5" rx="1.75" fill="#311718" />
+                        <rect x="18" y="47" width="29" height="7" rx="3.5" fill="#e9ac10" stroke="#311718" strokeWidth="1.8" />
+                        <circle cx="53" cy="51" r="12" fill="#e02225" stroke="#311718" strokeWidth="2.2" />
+                        <path d="M48 53l4-4 3 2.5 4-4.5" stroke="#fffdf0" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
                   </div>
 
                   <form onSubmit={handleSubmit} className="clutch-form">
