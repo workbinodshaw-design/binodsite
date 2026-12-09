@@ -6,7 +6,6 @@ import {
   Plus,
   Minus,
   TrendingUp,
-  ZoomIn,
   X,
   ChevronLeft,
   ChevronRight,
@@ -233,7 +232,6 @@ const MetaAdsPage = () => {
           </a>
 
           <nav className="clutch-nav" aria-label="Page sections">
-            <a href="#showcase">Work</a>
             <a href="#results">Results</a>
             <a href="#system">System</a>
             <a href="#compare">Us vs Them</a>
@@ -247,7 +245,7 @@ const MetaAdsPage = () => {
       </header>
 
       <main>
-        {/* Hero with Lead Form Right at the Front */}
+        {/* Hero with Curved Fanned 5-Site Showcase + Floating ROAS Visuals + Front Lead Form */}
         <section className="clutch-hero">
           <div className="clutch-wrap clutch-hero__grid">
             <div>
@@ -260,58 +258,60 @@ const MetaAdsPage = () => {
                 Scroll-stopping Meta Ads, custom landing pages, and a 60-second WhatsApp AI closer—built as one growth machine.
               </p>
 
-              <div className="clutch-pills">
-                <span className="clutch-pill">
-                  <Check size={15} strokeWidth={2.8} />
-                  Custom Ad Creatives
-                </span>
-                <span className="clutch-pill">
-                  <Check size={15} strokeWidth={2.8} />
-                  60s WhatsApp AI Closer
-                </span>
-                <span className="clutch-pill">
-                  <Check size={15} strokeWidth={2.8} />
-                  High-Converting Funnels
-                </span>
-              </div>
-
-              {/* Floating Psychological & ROAS Visuals */}
-              <div className="clutch-float-row">
-                <div className="clutch-float-card">
-                  <svg width="42" height="24" viewBox="0 0 42 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M2 20L12 14L21 16L31 7L40 3"
-                      stroke="#c21a1d"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <circle cx="40" cy="3" r="2.5" fill="#e9ac10" stroke="#311718" strokeWidth="1.5" />
-                  </svg>
-                  <div>
-                    <div className="clutch-float-card__val">4.8x ROAS</div>
-                    <div className="clutch-float-card__lbl">Avg Client Return</div>
+              {/* Curved Fanned 5-Website Showcase + Floating Meta Ads Visuals */}
+              <div className="clutch-hero-stage">
+                <div className="clutch-hero-stage__floats">
+                  <div className="clutch-float-card">
+                    <svg width="42" height="24" viewBox="0 0 42 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M2 20L12 14L21 16L31 7L40 3"
+                        stroke="#c21a1d"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <circle cx="40" cy="3" r="2.5" fill="#e9ac10" stroke="#311718" strokeWidth="1.5" />
+                    </svg>
+                    <div>
+                      <div className="clutch-float-card__val">4.8x ROAS</div>
+                      <div className="clutch-float-card__lbl">Upward Growth</div>
+                    </div>
                   </div>
+
+                  <span className="clutch-float-badge">
+                    <Zap size={14} strokeWidth={2.6} />
+                    &lt;60s AI Reply
+                  </span>
+
+                  <span className="clutch-float-badge">
+                    <TrendingUp size={14} strokeWidth={2.6} />
+                    +3.4x Booked Calls
+                  </span>
                 </div>
 
-                <div className="clutch-float-card clutch-float-card--delay">
-                  <Zap size={20} strokeWidth={2.5} color="#c21a1d" />
-                  <div>
-                    <div className="clutch-float-card__val">&lt;60 Sec</div>
-                    <div className="clutch-float-card__lbl">AI Lead Response</div>
-                  </div>
+                <div className="clutch-hero-fan" role="list" aria-label="Client website designs">
+                  {SHOWCASE_ITEMS.map((shot, idx) => (
+                    <button
+                      key={shot.title}
+                      type="button"
+                      className="clutch-fan-card"
+                      onClick={() => setActiveShotIdx(idx)}
+                      aria-label={`Preview ${shot.title} — ${shot.sub}`}
+                    >
+                      <img
+                        src={shot.img}
+                        alt={shot.title}
+                        className="clutch-fan-card__img"
+                      />
+                      <span className="clutch-fan-card__tag">Preview ↗</span>
+                    </button>
+                  ))}
                 </div>
 
-                <span className="clutch-float-badge">
-                  <TrendingUp size={15} strokeWidth={2.6} />
-                  +3.4x Booked Calls
-                </span>
+                <p className="clutch-hero-fan__hint">
+                  Click any site above to preview the live design &amp; funnel
+                </p>
               </div>
-
-              <p className="clutch-hero__trust" style={{ marginTop: '20px' }}>
-                <ShieldCheck size={17} strokeWidth={2.2} />
-                <span>Transparent monthly execution for service brands &amp; D2C teams.</span>
-              </p>
             </div>
 
             {/* Front-and-Center Lead Form */}
@@ -473,50 +473,8 @@ const MetaAdsPage = () => {
           </div>
         </div>
 
-        {/* Clickable Website Designs Showcase */}
-        <section id="showcase" className="clutch-field clutch-field--sky clutch-seam">
-          <div className="clutch-wrap">
-            <div className="clutch-section-head">
-              <span className="clutch-label">Live Work</span>
-              <h2 className="clutch-display clutch-display--lg">
-                Sites &amp; Funnels Built To Convert.
-              </h2>
-              <p>Click any project below to inspect the full design and conversion flow.</p>
-            </div>
-
-            <div className="clutch-showcase-grid">
-              {SHOWCASE_ITEMS.map((shot, idx) => (
-                <button
-                  key={shot.title}
-                  type="button"
-                  className="clutch-shot-card"
-                  onClick={() => setActiveShotIdx(idx)}
-                >
-                  <div className="clutch-shot-card__media">
-                    <img
-                      src={shot.img}
-                      alt={shot.title}
-                      className="clutch-shot-card__img"
-                      loading="lazy"
-                    />
-                    <span className="clutch-shot-card__zoom">
-                      <ZoomIn size={13} strokeWidth={2.5} />
-                      Preview
-                    </span>
-                  </div>
-                  <div className="clutch-shot-card__meta">
-                    <span className="clutch-shot-card__tag">{shot.tag}</span>
-                    <h3 className="clutch-shot-card__title">{shot.title}</h3>
-                    <p className="clutch-shot-card__sub">{shot.sub}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Meta Ads Performance Visuals */}
-        <section id="results" className="clutch-field clutch-field--cream clutch-seam">
+        <section id="results" className="clutch-field clutch-field--sky clutch-seam">
           <div className="clutch-wrap">
             <div className="clutch-section-head">
               <span className="clutch-label">Ad Performance</span>
@@ -550,28 +508,23 @@ const MetaAdsPage = () => {
                       <stop offset="100%" stopColor="#e9ac10" stopOpacity="0.02" />
                     </linearGradient>
                   </defs>
-                  {/* Grid lines */}
                   <line x1="20" y1="40" x2="500" y2="40" stroke="rgba(49,23,24,0.12)" strokeDasharray="4 4" />
                   <line x1="20" y1="95" x2="500" y2="95" stroke="rgba(49,23,24,0.12)" strokeDasharray="4 4" />
                   <line x1="20" y1="150" x2="500" y2="150" stroke="rgba(49,23,24,0.18)" />
-                  {/* Area under curve */}
                   <path
                     d="M24 146 C95 140, 145 122, 205 104 C265 86, 325 74, 390 48 C435 30, 468 22, 494 18 L494 150 L24 150 Z"
                     fill="url(#clutchAreaGrad)"
                   />
-                  {/* Main upward line */}
                   <path
                     d="M24 146 C95 140, 145 122, 205 104 C265 86, 325 74, 390 48 C435 30, 468 22, 494 18"
                     stroke="#c21a1d"
                     strokeWidth="4.5"
                     strokeLinecap="round"
                   />
-                  {/* Data points */}
                   <circle cx="24" cy="146" r="5" fill="#fffdf0" stroke="#311718" strokeWidth="2.5" />
                   <circle cx="205" cy="104" r="5" fill="#fffdf0" stroke="#311718" strokeWidth="2.5" />
                   <circle cx="390" cy="48" r="5" fill="#fffdf0" stroke="#311718" strokeWidth="2.5" />
                   <circle cx="494" cy="18" r="7" fill="#e9ac10" stroke="#311718" strokeWidth="2.5" />
-                  {/* Labels */}
                   <text x="20" y="176" fill="#311718" fontSize="12" fontWeight="700">WK 1</text>
                   <text x="190" y="176" fill="#311718" fontSize="12" fontWeight="700">WK 4</text>
                   <text x="372" y="176" fill="#311718" fontSize="12" fontWeight="700">WK 8</text>
@@ -648,7 +601,7 @@ const MetaAdsPage = () => {
         </section>
 
         {/* System Section */}
-        <section id="system" className="clutch-field clutch-field--sky clutch-seam">
+        <section id="system" className="clutch-field clutch-field--cream clutch-seam">
           <div className="clutch-wrap">
             <div className="clutch-section-head">
               <span className="clutch-label">The System</span>
@@ -709,7 +662,7 @@ const MetaAdsPage = () => {
         </section>
 
         {/* Us vs Them Comparison */}
-        <section id="compare" className="clutch-field clutch-field--cream clutch-seam">
+        <section id="compare" className="clutch-field clutch-field--sky clutch-seam">
           <div className="clutch-wrap">
             <div className="clutch-section-head">
               <span className="clutch-label">Comparison</span>
@@ -771,7 +724,7 @@ const MetaAdsPage = () => {
         </section>
 
         {/* FAQ Section */}
-        <section id="faq" className="clutch-field clutch-field--sky clutch-seam">
+        <section id="faq" className="clutch-field clutch-field--cream clutch-seam">
           <div className="clutch-wrap">
             <div className="clutch-section-head">
               <span className="clutch-label">FAQ</span>
