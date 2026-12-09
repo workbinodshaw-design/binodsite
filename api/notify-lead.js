@@ -140,7 +140,9 @@ export default async function handler(req, res) {
           eventEndIso: endIso
         })
       });
-      results.webhook = hookRes.ok;
+      const hookData = await hookRes.json().catch(() => ({}));
+      results.webhook = hookRes.ok && hookData.ok !== false;
+      results.webhookDetail = hookData;
     }
 
     // 2. Optional Resend Email + .ics Calendar Attachment
