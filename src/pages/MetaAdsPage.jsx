@@ -248,11 +248,11 @@ const MetaAdsPage = () => {
             <div className="clutch-hero__top">
               <span className="clutch-label" style={{ marginBottom: 0 }}>CastFlow Meta Ads</span>
               <h1 className="clutch-display clutch-display--hero">
-                Getting enquiries{' '}
-                <span className="clutch-hero__accent clutch-scribble">but no bookings?</span>
+                We build your website{' '}
+                <span className="clutch-hero__accent clutch-scribble">and run your ads.</span>
               </h1>
               <p className="clutch-hero__sub" style={{ margin: 0 }}>
-                Get 3 fixes for your ads, landing page and WhatsApp follow-up.
+                Give customers a place to see what you offer. Reach more people with Facebook and Instagram ads.
               </p>
               <a href="#lead-form" className="clutch-btn clutch-hero__cta">
                 Get My Free Audit ↓
