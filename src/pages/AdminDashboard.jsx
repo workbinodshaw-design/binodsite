@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { collection, getDocs, onSnapshot, orderBy, query, doc, updateDoc, setDoc, deleteDoc, where } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { db, auth } from '../firebase';
-import { RefreshCw, LogOut, Shield, Users, Lock, Trash2, Plus, Briefcase, Activity, CheckCircle2, Inbox, Zap, Archive, BarChart2, BadgeCheck, LifeBuoy, Mail, MessageSquare } from 'lucide-react';
+import { RefreshCw, LogOut, Shield, Users, Lock, Trash2, Plus, Briefcase, Activity, CheckCircle2, Inbox, Zap, Archive, BarChart2, BadgeCheck, LifeBuoy, Mail, MessageSquare, Bell, Phone, Clock, Megaphone } from 'lucide-react';
 import EmployeeAdminPanel from '../components/admin/EmployeeAdminPanel';
 
 const TicketCard = ({ ticket, onStatusChange, onNoteChange }) => {
@@ -63,6 +63,7 @@ const AdminDashboard = () => {
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState('leads');
   const [pipelineStage, setPipelineStage] = useState('inbox');
+  const [metaAdsFilter, setMetaAdsFilter] = useState('new');
   const [newTeamEmail, setNewTeamEmail] = useState('');
   const [teamApps, setTeamApps] = useState([]);
   const [appSubTab, setAppSubTab] = useState('New');
@@ -71,8 +72,8 @@ const AdminDashboard = () => {
   const [supportTickets, setSupportTickets] = useState([]);
 
   useEffect(() => {
+    fetchLeads();
     if (activeTab === 'leads') {
-      fetchLeads();
       fetchWhitelisted();
     }
     if (activeTab === 'team') {
@@ -445,6 +446,42 @@ const AdminDashboard = () => {
           <Briefcase size={20} /> All Leads Database
         </button>
         <button 
+          onClick={() => setActiveTab('metaAds')}
+          style={{ 
+            background: activeTab === 'metaAds' ? '#e02225' : 'transparent', 
+            color: activeTab === 'metaAds' ? '#ffffff' : '#888', 
+            border: 'none', 
+            padding: '1rem 1.8rem', 
+            borderRadius: '12px', 
+            cursor: 'pointer', 
+            fontWeight: 'bold',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            transition: 'all 0.3s ease',
+            fontSize: '1rem',
+            position: 'relative'
+          }}
+        >
+          <Megaphone size={20} /> Meta Ads Leads
+          {leads.filter(l => l.source === 'meta_ads_landing' && (l.status || 'new') === 'new').length > 0 && (
+            <span style={{
+              background: activeTab === 'metaAds' ? '#fff' : '#ef4444',
+              color: activeTab === 'metaAds' ? '#e02225' : '#fff',
+              fontSize: '0.78rem',
+              fontWeight: '800',
+              padding: '2px 8px',
+              borderRadius: '999px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px'
+            }}>
+              <Bell size={12} />
+              {leads.filter(l => l.source === 'meta_ads_landing' && (l.status || 'new') === 'new').length}
+            </span>
+          )}
+        </button>
+        <button 
           onClick={() => setActiveTab('team')}
           style={{ 
             background: activeTab === 'team' ? '#a388ff' : 'transparent', 
@@ -767,6 +804,169 @@ const AdminDashboard = () => {
         </div>
       )}
 
+      {activeTab === 'metaAds' && (
+        <div>
+          {/* Meta Ads Sub-Navigation */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem', borderBottom: '1px solid rgba(0,0,0,0.1)', paddingBottom: '1rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              {[
+                { key: 'new', label: 'New Leads' },
+                { key: 'contacted', label: 'Contacted' },
+                { key: 'completed', label: 'Converted' },
+                { key: 'all', label: 'All Meta Leads' }
+              ].map((tab) => {
+                const count = leads.filter(l => l.source === 'meta_ads_landing' && (tab.key === 'all' ? true : (l.status || 'new') === tab.key)).length;
+                return (
+                  <button
+                    key={tab.key}
+                    onClick={() => setMetaAdsFilter(tab.key)}
+                    style={{
+                      background: metaAdsFilter === tab.key ? '#e02225' : 'rgba(0,0,0,0.05)',
+                      color: metaAdsFilter === tab.key ? '#fff' : '#333',
+                      border: 'none',
+                      padding: '0.6rem 1.2rem',
+                      borderRadius: '10px',
+                      cursor: 'pointer',
+                      fontWeight: 'bold',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '0.95rem'
+                    }}
+                  >
+                    <span>{tab.label}</span>
+                    <span style={{
+                      background: metaAdsFilter === tab.key ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.1)',
+                      padding: '2px 8px',
+                      borderRadius: '999px',
+                      fontSize: '0.8rem'
+                    }}>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {(() => {
+            const filteredMetaLeads = leads.filter(l => {
+              if (l.source !== 'meta_ads_landing') return false;
+              if (metaAdsFilter === 'all') return true;
+              return (l.status || 'new') === metaAdsFilter;
+            });
+
+            if (loading && leads.length === 0) {
+              return <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-secondary)' }}>Loading Meta Ads leads...</div>;
+            }
+
+            if (filteredMetaLeads.length === 0) {
+              return (
+                <div className="glass text-center" style={{ padding: '4rem 2rem', borderRadius: '24px', maxWidth: '600px', margin: '0 auto' }}>
+                  <h2 className="h3" style={{ marginBottom: '0.75rem' }}>No Meta Ads Leads Here</h2>
+                  <p className="text-secondary">Leads submitted from castflow.in/meta-ads will appear here in real time.</p>
+                </div>
+              );
+            }
+
+            return (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '1.5rem' }}>
+                {filteredMetaLeads.map((lead) => {
+                  const status = lead.status || 'new';
+                  const waNumber = (lead.whatsapp || lead.phone || '').replace(/\D/g, '');
+                  const callNumber = (lead.phone || lead.whatsapp || '').replace(/[^\d+]/g, '');
+                  return (
+                    <div key={lead.id} className="glass" style={{ padding: '1.75rem', borderRadius: '20px', border: status === 'new' ? '2px solid #e02225' : '1px solid rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column', gap: '1.1rem', background: '#fff' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem' }}>
+                        <div>
+                          <h3 style={{ margin: '0 0 4px 0', fontSize: '1.3rem', color: '#111827' }}>{lead.name || lead.company || 'Unnamed Lead'}</h3>
+                          <span style={{ fontSize: '0.8rem', color: '#6b7280' }}>
+                            {lead.createdAt?.toDate ? lead.createdAt.toDate().toLocaleString() : 'Just now'}
+                          </span>
+                        </div>
+                        <span style={{
+                          padding: '4px 10px',
+                          borderRadius: '999px',
+                          fontSize: '0.75rem',
+                          fontWeight: 'bold',
+                          textTransform: 'uppercase',
+                          background: status === 'new' ? 'rgba(224,34,37,0.12)' : status === 'contacted' ? 'rgba(56,189,248,0.18)' : 'rgba(46,204,113,0.18)',
+                          color: status === 'new' ? '#e02225' : status === 'contacted' ? '#0284c7' : '#16a34a'
+                        }}>
+                          {status}
+                        </span>
+                      </div>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', background: '#f9fafb', padding: '1rem', borderRadius: '12px', fontSize: '0.92rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                          <span style={{ color: '#6b7280' }}>Requirement</span>
+                          <strong style={{ color: '#111827' }}>{lead.requirement || lead.service_requested || 'N/A'}</strong>
+                        </div>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                          <span style={{ color: '#6b7280' }}>Phone</span>
+                          <strong style={{ color: '#111827' }}>{lead.phone || 'N/A'}</strong>
+                        </div>
+                        {lead.whatsapp && (
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                            <span style={{ color: '#6b7280' }}>WhatsApp</span>
+                            <strong style={{ color: '#16a34a' }}>{lead.whatsapp}</strong>
+                          </div>
+                        )}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
+                          <span style={{ color: '#6b7280', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Clock size={14} /> Calling Time</span>
+                          <strong style={{ color: '#8a2be2' }}>{lead.callingTime || 'Anytime'}</strong>
+                        </div>
+                      </div>
+
+                      <div style={{ display: 'flex', gap: '8px' }}>
+                        {callNumber && (
+                          <a href={`tel:${callNumber}`} style={{ flex: 1, textAlign: 'center', padding: '0.65rem', borderRadius: '10px', background: '#111827', color: '#fff', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                            <Phone size={15} /> Call
+                          </a>
+                        )}
+                        {waNumber && (
+                          <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noreferrer" style={{ flex: 1, textAlign: 'center', padding: '0.65rem', borderRadius: '10px', background: '#25D366', color: '#fff', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                            <MessageSquare size={15} /> WhatsApp
+                          </a>
+                        )}
+                      </div>
+
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingTop: '4px', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
+                        {status !== 'contacted' && (
+                          <button
+                            onClick={() => handleUpdateLeadStatus(lead.id, 'contacted')}
+                            style={{ flex: 1, padding: '0.55rem 0.8rem', background: 'rgba(56,189,248,0.15)', color: '#0369a1', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.82rem' }}
+                          >
+                            Mark Contacted
+                          </button>
+                        )}
+                        {status !== 'completed' && (
+                          <button
+                            onClick={() => handleUpdateLeadStatus(lead.id, 'completed')}
+                            style={{ flex: 1, padding: '0.55rem 0.8rem', background: 'rgba(46,204,113,0.15)', color: '#15803d', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.82rem' }}
+                          >
+                            Mark Converted
+                          </button>
+                        )}
+                        <button
+                          onClick={() => {
+                            if (window.confirm('Delete this Meta Ads lead permanently?')) {
+                              handleDeleteLead(lead.id);
+                            }
+                          }}
+                          style={{ padding: '0.55rem 0.8rem', background: 'rgba(239,68,68,0.1)', color: '#dc2626', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.82rem' }}
+                          title="Delete Lead"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
       {activeTab === 'leads' && (
         <div>
           {/* Pipeline Sub-Navigation */}
@@ -835,6 +1035,7 @@ const AdminDashboard = () => {
           {loading && leads.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-secondary)' }}>Loading your leads...</div>
           ) : leads.filter(lead => {
+              if (lead.source === 'meta_ads_landing') return false;
               if (pipelineStage === 'inbox') return (lead.status || 'new') === 'new';
               if (pipelineStage === 'active') return lead.status === 'contacted' || lead.status === 'building';
               if (pipelineStage === 'completed') return lead.status === 'completed';
@@ -851,6 +1052,7 @@ const AdminDashboard = () => {
           ) : (
             <div style={{ display: 'grid', gap: '2rem' }}>
               {leads.filter(lead => {
+                if (lead.source === 'meta_ads_landing') return false;
                 if (pipelineStage === 'inbox') return (lead.status || 'new') === 'new';
                 if (pipelineStage === 'active') return lead.status === 'contacted' || lead.status === 'building';
                 if (pipelineStage === 'completed') return lead.status === 'completed';

@@ -176,6 +176,8 @@ const MetaAdsPage = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeShotIdx]);
 
+  const [honeypot, setHoneypot] = useState('');
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -183,17 +185,59 @@ const MetaAdsPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Anti-spam honeypot check: silently ignore bot submissions
+    if (honeypot.trim() !== '') {
+      setSubmitted(true);
+      return;
+    }
+
+    // Client-side rate limiting (60s cooldown)
+    const lastSubmit = Number(localStorage.getItem('cf_meta_last_submit') || 0);
+    if (Date.now() - lastSubmit < 60000) {
+      setErrorMsg('Please wait a minute before submitting another request.');
+      return;
+    }
+
+    // Strict input sanitization & validation
+    const cleanName = formData.name.trim().slice(0, 80);
+    const cleanPhone = formData.phone.trim().slice(0, 20);
+    const cleanWhatsapp = formData.whatsapp.trim().slice(0, 20);
+    const phoneDigits = cleanPhone.replace(/\D/g, '');
+
+    if (cleanName.length < 2) {
+      setErrorMsg('Please enter a valid name.');
+      return;
+    }
+    if (phoneDigits.length < 10) {
+      setErrorMsg('Please enter a valid 10-digit phone number.');
+      return;
+    }
+    if (!REQUIREMENT_OPTIONS.includes(formData.requirement)) {
+      setErrorMsg('Please select a valid requirement.');
+      return;
+    }
+    if (!CALLING_TIME_OPTIONS.includes(formData.callingTime)) {
+      setErrorMsg('Please select a valid calling time.');
+      return;
+    }
+
     setSubmitting(true);
     setErrorMsg('');
 
     try {
       const payload = {
-        ...formData,
-        service_requested: 'Meta Ads Growth & Lead System',
+        name: cleanName,
+        phone: cleanPhone,
+        whatsapp: cleanWhatsapp,
+        requirement: formData.requirement,
+        callingTime: formData.callingTime,
+        service_requested: formData.requirement,
         funnel: 'meta_ads_clean_landing'
       };
       const ok = await saveLeadToDatabase(payload, 'meta_ads_landing');
       if (ok) {
+        localStorage.setItem('cf_meta_last_submit', String(Date.now()));
         setSubmitted(true);
       } else {
         setErrorMsg('Could not submit right now. Please try again or email support@castflow.in.');
@@ -319,6 +363,17 @@ const MetaAdsPage = () => {
                   </div>
 
                   <form onSubmit={handleSubmit} className="clutch-form">
+                    {/* Honeypot field for bot protection */}
+                    <input
+                      type="text"
+                      name="website_url"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+                    />
                     <div className="clutch-field-group">
                       <label htmlFor="cf-name">Name *</label>
                       <input
