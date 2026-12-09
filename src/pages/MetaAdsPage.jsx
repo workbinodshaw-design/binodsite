@@ -1,5 +1,17 @@
-import React, { useState } from 'react';
-import { Check, ArrowRight, ShieldCheck, Plus, Minus } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  Check,
+  ArrowRight,
+  ShieldCheck,
+  Plus,
+  Minus,
+  TrendingUp,
+  ZoomIn,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Zap
+} from 'lucide-react';
 import SEO from '../components/SEO';
 import { saveLeadToDatabase } from '../firebase';
 import './MetaAdsPage.css';
@@ -27,10 +39,53 @@ const ANNOUNCE_ITEMS = [
 
 const TICKER_ITEMS = [
   'High-Intent Meta Ads',
+  '4.8x Avg ROAS',
   '60-Second WhatsApp Follow-Up',
   'Calendar-Booked Buyers',
-  'Live CRM Pipeline',
   'Zero Wasted Ad Spend'
+];
+
+const SHOWCASE_ITEMS = [
+  {
+    img: '/showcase/bakery.jpg',
+    tag: 'Local Storefront',
+    title: 'Eggless Bakery',
+    sub: 'Local Storefront & Online Ordering',
+    breakdown:
+      'Designed to convert neighborhood Instagram & Meta ad traffic into instant WhatsApp & online cake orders with zero friction.'
+  },
+  {
+    img: '/showcase/namiyo.jpg',
+    tag: 'D2C Funnel',
+    title: 'Namiyo Snacks',
+    sub: 'D2C Brand & Pre-Order Funnel',
+    breakdown:
+      'High-contrast product storytelling and bundle-first checkout built to maximize average order value from Meta video ads.'
+  },
+  {
+    img: '/showcase/castflow.jpg',
+    tag: 'AI Platform',
+    title: 'CastFlow AI',
+    sub: 'Agency & AI Automation Platform',
+    breakdown:
+      'Conversion-focused SaaS & agency landing system pairing interactive product proof with automated lead qualification.'
+  },
+  {
+    img: '/showcase/urgigo-web.jpg',
+    tag: 'Healthcare Web',
+    title: 'Urgigo Care',
+    sub: 'Healthcare Editorial Web Experience',
+    breakdown:
+      'Trust-first editorial layout built for patient acquisition campaigns, guiding visitors straight to appointment booking.'
+  },
+  {
+    img: '/showcase/urgigo-app.jpg',
+    tag: 'Mobile App UI',
+    title: 'Urgigo Patient App',
+    sub: 'Mobile App UI & Launch Page',
+    breakdown:
+      'Mobile-first app showcase and install funnel engineered for Meta app-install and re-engagement campaigns.'
+  }
 ];
 
 const COMPARE_ROWS = [
@@ -63,19 +118,19 @@ const COMPARE_ROWS = [
 const FAQ_ITEMS = [
   {
     q: 'How fast can CastFlow launch our Meta Ads & AI lead system?',
-    a: 'Your ad creatives, tracking pixel/CAPI, landing funnel, and automated WhatsApp follow-up go live within 5–7 business days after onboarding.'
+    a: 'Your ad creatives, tracking pixel/CAPI, landing funnel, and automated WhatsApp follow-up go live within 5–7 business days.'
   },
   {
     q: 'What happens after a prospect submits their details?',
-    a: 'Every lead is captured in your CRM and messaged on WhatsApp within 60 seconds to qualify their budget and book a call directly on your calendar.'
+    a: 'Every lead enters your CRM and gets a personalized WhatsApp reply within 60 seconds to qualify budget and book on your calendar.'
   },
   {
     q: 'What monthly ad budget do I need to get started?',
-    a: 'We work best with businesses investing ₹25,000+ per month in Meta ad spend so there is enough data to test creatives and scale winning campaigns.'
+    a: 'We work best with businesses investing ₹25,000+ per month in Meta ad spend so there is enough data to scale winning creatives.'
   },
   {
     q: 'Are there any long-term contracts?',
-    a: 'No. We operate on transparent monthly terms with full visibility into ad spend, cost per qualified lead, and booked appointments.'
+    a: 'No. Transparent monthly execution with full visibility into ad spend, cost per lead, and booked appointments.'
   }
 ];
 
@@ -92,6 +147,22 @@ const MetaAdsPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeShotIdx, setActiveShotIdx] = useState(null);
+
+  useEffect(() => {
+    if (activeShotIdx === null) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveShotIdx(null);
+      if (e.key === 'ArrowRight') {
+        setActiveShotIdx((prev) => (prev + 1) % SHOWCASE_ITEMS.length);
+      }
+      if (e.key === 'ArrowLeft') {
+        setActiveShotIdx((prev) => (prev - 1 + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeShotIdx]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -123,11 +194,21 @@ const MetaAdsPage = () => {
     }
   };
 
+  const scrollToLeadForm = () => {
+    setActiveShotIdx(null);
+    const el = document.getElementById('lead-form');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  const activeShot = activeShotIdx !== null ? SHOWCASE_ITEMS[activeShotIdx] : null;
+
   return (
     <div className="clutch-page">
       <SEO
         title="Meta Ads & Lead Generation | CastFlow"
-        description="Stop burning ad spend. Book real buyers with CastFlow's Meta Ads & AI WhatsApp closer system."
+        description="Stop burning ad spend. Book real buyers with CastFlow's Meta Ads, high-converting funnels & AI WhatsApp closer."
         url="/meta-ads"
       />
 
@@ -152,6 +233,8 @@ const MetaAdsPage = () => {
           </a>
 
           <nav className="clutch-nav" aria-label="Page sections">
+            <a href="#showcase">Work</a>
+            <a href="#results">Results</a>
             <a href="#system">System</a>
             <a href="#compare">Us vs Them</a>
             <a href="#faq">FAQ</a>
@@ -174,7 +257,7 @@ const MetaAdsPage = () => {
                 <span className="clutch-scribble">Book real buyers.</span>
               </h1>
               <p className="clutch-hero__sub">
-                We build high-converting Meta ad campaigns paired with instant WhatsApp AI follow-up so qualified prospects book straight onto your calendar.
+                Scroll-stopping Meta Ads, custom landing pages, and a 60-second WhatsApp AI closer—built as one growth machine.
               </p>
 
               <div className="clutch-pills">
@@ -188,15 +271,44 @@ const MetaAdsPage = () => {
                 </span>
                 <span className="clutch-pill">
                   <Check size={15} strokeWidth={2.8} />
-                  Live CRM Tracking
-                </span>
-                <span className="clutch-pill">
-                  <Check size={15} strokeWidth={2.8} />
-                  No Lock-In
+                  High-Converting Funnels
                 </span>
               </div>
 
-              <p className="clutch-hero__trust">
+              {/* Floating Psychological & ROAS Visuals */}
+              <div className="clutch-float-row">
+                <div className="clutch-float-card">
+                  <svg width="42" height="24" viewBox="0 0 42 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 20L12 14L21 16L31 7L40 3"
+                      stroke="#c21a1d"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <circle cx="40" cy="3" r="2.5" fill="#e9ac10" stroke="#311718" strokeWidth="1.5" />
+                  </svg>
+                  <div>
+                    <div className="clutch-float-card__val">4.8x ROAS</div>
+                    <div className="clutch-float-card__lbl">Avg Client Return</div>
+                  </div>
+                </div>
+
+                <div className="clutch-float-card clutch-float-card--delay">
+                  <Zap size={20} strokeWidth={2.5} color="#c21a1d" />
+                  <div>
+                    <div className="clutch-float-card__val">&lt;60 Sec</div>
+                    <div className="clutch-float-card__lbl">AI Lead Response</div>
+                  </div>
+                </div>
+
+                <span className="clutch-float-badge">
+                  <TrendingUp size={15} strokeWidth={2.6} />
+                  +3.4x Booked Calls
+                </span>
+              </div>
+
+              <p className="clutch-hero__trust" style={{ marginTop: '20px' }}>
                 <ShieldCheck size={17} strokeWidth={2.2} />
                 <span>Transparent monthly execution for service brands &amp; D2C teams.</span>
               </p>
@@ -361,6 +473,180 @@ const MetaAdsPage = () => {
           </div>
         </div>
 
+        {/* Clickable Website Designs Showcase */}
+        <section id="showcase" className="clutch-field clutch-field--sky clutch-seam">
+          <div className="clutch-wrap">
+            <div className="clutch-section-head">
+              <span className="clutch-label">Live Work</span>
+              <h2 className="clutch-display clutch-display--lg">
+                Sites &amp; Funnels Built To Convert.
+              </h2>
+              <p>Click any project below to inspect the full design and conversion flow.</p>
+            </div>
+
+            <div className="clutch-showcase-grid">
+              {SHOWCASE_ITEMS.map((shot, idx) => (
+                <button
+                  key={shot.title}
+                  type="button"
+                  className="clutch-shot-card"
+                  onClick={() => setActiveShotIdx(idx)}
+                >
+                  <div className="clutch-shot-card__media">
+                    <img
+                      src={shot.img}
+                      alt={shot.title}
+                      className="clutch-shot-card__img"
+                      loading="lazy"
+                    />
+                    <span className="clutch-shot-card__zoom">
+                      <ZoomIn size={13} strokeWidth={2.5} />
+                      Preview
+                    </span>
+                  </div>
+                  <div className="clutch-shot-card__meta">
+                    <span className="clutch-shot-card__tag">{shot.tag}</span>
+                    <h3 className="clutch-shot-card__title">{shot.title}</h3>
+                    <p className="clutch-shot-card__sub">{shot.sub}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Meta Ads Performance Visuals */}
+        <section id="results" className="clutch-field clutch-field--cream clutch-seam">
+          <div className="clutch-wrap">
+            <div className="clutch-section-head">
+              <span className="clutch-label">Ad Performance</span>
+              <h2 className="clutch-display clutch-display--lg">
+                Leads &amp; ROAS Going Up ↑
+              </h2>
+              <p>Real-time creative testing + instant AI follow-up turns cold scrolls into booked calls.</p>
+            </div>
+
+            <div className="clutch-perf-grid">
+              {/* Upward Growth Graph + KPIs */}
+              <div className="clutch-chart-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                  <span className="clutch-card__badge">90-Day Trajectory</span>
+                  <span className="clutch-float-badge" style={{ animation: 'none' }}>
+                    <TrendingUp size={14} strokeWidth={2.6} />
+                    Pipeline Velocity
+                  </span>
+                </div>
+
+                <svg
+                  className="clutch-chart-svg"
+                  viewBox="0 0 520 200"
+                  fill="none"
+                  role="img"
+                  aria-label="Upward trending leads and ROAS graph"
+                >
+                  <defs>
+                    <linearGradient id="clutchAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#e9ac10" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#e9ac10" stopOpacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  {/* Grid lines */}
+                  <line x1="20" y1="40" x2="500" y2="40" stroke="rgba(49,23,24,0.12)" strokeDasharray="4 4" />
+                  <line x1="20" y1="95" x2="500" y2="95" stroke="rgba(49,23,24,0.12)" strokeDasharray="4 4" />
+                  <line x1="20" y1="150" x2="500" y2="150" stroke="rgba(49,23,24,0.18)" />
+                  {/* Area under curve */}
+                  <path
+                    d="M24 146 C95 140, 145 122, 205 104 C265 86, 325 74, 390 48 C435 30, 468 22, 494 18 L494 150 L24 150 Z"
+                    fill="url(#clutchAreaGrad)"
+                  />
+                  {/* Main upward line */}
+                  <path
+                    d="M24 146 C95 140, 145 122, 205 104 C265 86, 325 74, 390 48 C435 30, 468 22, 494 18"
+                    stroke="#c21a1d"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                  />
+                  {/* Data points */}
+                  <circle cx="24" cy="146" r="5" fill="#fffdf0" stroke="#311718" strokeWidth="2.5" />
+                  <circle cx="205" cy="104" r="5" fill="#fffdf0" stroke="#311718" strokeWidth="2.5" />
+                  <circle cx="390" cy="48" r="5" fill="#fffdf0" stroke="#311718" strokeWidth="2.5" />
+                  <circle cx="494" cy="18" r="7" fill="#e9ac10" stroke="#311718" strokeWidth="2.5" />
+                  {/* Labels */}
+                  <text x="20" y="176" fill="#311718" fontSize="12" fontWeight="700">WK 1</text>
+                  <text x="190" y="176" fill="#311718" fontSize="12" fontWeight="700">WK 4</text>
+                  <text x="372" y="176" fill="#311718" fontSize="12" fontWeight="700">WK 8</text>
+                  <text x="464" y="176" fill="#c21a1d" fontSize="12" fontWeight="800">WK 12 ↑</text>
+                </svg>
+
+                <div className="clutch-kpi-row">
+                  <div className="clutch-kpi">
+                    <div className="clutch-kpi__val">-64%</div>
+                    <div className="clutch-kpi__lbl">Cost / Lead</div>
+                  </div>
+                  <div className="clutch-kpi">
+                    <div className="clutch-kpi__val">+3.4x</div>
+                    <div className="clutch-kpi__lbl">Booked Calls</div>
+                  </div>
+                  <div className="clutch-kpi">
+                    <div className="clutch-kpi__val">4.8x</div>
+                    <div className="clutch-kpi__lbl">ROAS</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Realistic Meta Sponsored Ad Mockup */}
+              <div className="clutch-ad-mock">
+                <div className="clutch-ad-mock__head">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span
+                      style={{
+                        width: '30px',
+                        height: '30px',
+                        borderRadius: '50%',
+                        background: 'var(--red)',
+                        color: 'var(--paper)',
+                        display: 'grid',
+                        placeItems: 'center',
+                        fontFamily: "'Bebas Neue', sans-serif",
+                        fontSize: '1.1rem',
+                        border: '1.5px solid var(--ink)'
+                      }}
+                    >
+                      CF
+                    </span>
+                    <div>
+                      <div style={{ lineHeight: 1.1 }}>CastFlow Partner</div>
+                      <div style={{ fontSize: '0.72rem', opacity: 0.65 }}>Sponsored • Meta Feed</div>
+                    </div>
+                  </div>
+                  <span className="clutch-shot-card__tag">Live Ad</span>
+                </div>
+
+                <div className="clutch-ad-mock__media">
+                  <span className="clutch-label" style={{ marginBottom: 0 }}>Thumb-Stop Hook</span>
+                  <h3 className="clutch-display clutch-display--md">
+                    &ldquo;Still chasing cold leads manually?&rdquo;
+                  </h3>
+                  <p style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.5 }}>
+                    See how our AI WhatsApp closer qualifies buyers in under 60 seconds and fills your calendar on autopilot.
+                  </p>
+                </div>
+
+                <div className="clutch-ad-mock__foot">
+                  <span>castflow.in • Free Audit</span>
+                  <a
+                    href="#lead-form"
+                    className="clutch-header__cta"
+                    style={{ padding: '6px 14px', fontSize: '0.95rem' }}
+                  >
+                    Book Now
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* System Section */}
         <section id="system" className="clutch-field clutch-field--sky clutch-seam">
           <div className="clutch-wrap">
@@ -370,7 +656,7 @@ const MetaAdsPage = () => {
                 One ad engine. One AI closer.
               </h2>
               <p>
-                Most campaigns fail after the click. We connect high-intent Meta Ads directly to automated WhatsApp qualification so every rupee works harder.
+                Most campaigns fail after the click. We connect high-intent Meta Ads directly to automated WhatsApp qualification.
               </p>
             </div>
 
@@ -379,7 +665,7 @@ const MetaAdsPage = () => {
                 <span className="clutch-card__badge">01 / Acquisition</span>
                 <h3 className="clutch-card__title">Meta Ads That Attract Buyers</h3>
                 <p className="clutch-card__desc">
-                  We research your market, script sharp hooks, and launch structured campaigns built for qualified pipeline—not vanity clicks.
+                  Sharp hooks and structured campaigns built for qualified pipeline—not vanity clicks.
                 </p>
                 <ul className="clutch-card__list">
                   <li>
@@ -401,7 +687,7 @@ const MetaAdsPage = () => {
                 <span className="clutch-card__badge">02 / Conversion</span>
                 <h3 className="clutch-card__title">Instant WhatsApp AI Closer</h3>
                 <p className="clutch-card__desc">
-                  Speed-to-lead wins deals. Our automated follow-up replies in under 60 seconds, qualifies prospects, and books calls on your calendar.
+                  Replies in under 60 seconds, qualifies prospects, and books calls directly on your calendar.
                 </p>
                 <ul className="clutch-card__list">
                   <li>
@@ -465,7 +751,7 @@ const MetaAdsPage = () => {
                 <h2 className="clutch-ticket__num">07 of 15 spots left</h2>
               </div>
               <p>
-                We cap new client onboarding at 15 brands per month so our media buyers and automation engineers can give every account hands-on attention.
+                We cap onboarding at 15 brands per month so our media buyers and automation engineers give every account hands-on attention.
               </p>
               <a href="#lead-form" className="clutch-btn">
                 Claim Your Free Audit <ArrowRight size={20} strokeWidth={2.5} />
@@ -476,7 +762,7 @@ const MetaAdsPage = () => {
               <div>
                 <span className="clutch-label">Why We Built This</span>
                 <p>
-                  Too many businesses pay retainers for pretty reports while leads sit uncontacted in spreadsheets. CastFlow pairs sharp Meta creative with instant AI follow-up so you only spend time talking to buyers ready to book.
+                  Too many businesses pay retainers for pretty reports while leads sit uncontacted in spreadsheets. CastFlow pairs sharp Meta creative with instant AI follow-up so you only talk to buyers ready to book.
                 </p>
               </div>
               <p className="clutch-note__sig">— Team CastFlow</p>
@@ -538,6 +824,73 @@ const MetaAdsPage = () => {
           Get Audit →
         </a>
       </div>
+
+      {/* Interactive Lightbox Preview Modal */}
+      {activeShot && (
+        <div
+          className="clutch-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeShot.title}
+          onClick={() => setActiveShotIdx(null)}
+        >
+          <div className="clutch-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="clutch-modal__close"
+              aria-label="Close preview"
+              onClick={() => setActiveShotIdx(null)}
+            >
+              <X size={20} strokeWidth={2.5} />
+            </button>
+
+            <div className="clutch-modal__media">
+              <img src={activeShot.img} alt={activeShot.title} />
+            </div>
+
+            <div className="clutch-modal__body">
+              <div style={{ display: 'grid', gap: '10px' }}>
+                <span className="clutch-shot-card__tag">{activeShot.tag}</span>
+                <h3 className="clutch-display clutch-display--md">{activeShot.title}</h3>
+                <p style={{ fontWeight: 700, color: 'var(--ink)' }}>{activeShot.sub}</p>
+                <p>{activeShot.breakdown}</p>
+              </div>
+
+              <div style={{ display: 'grid', gap: '14px' }}>
+                <button
+                  type="button"
+                  className="clutch-btn"
+                  onClick={scrollToLeadForm}
+                >
+                  Build Something Like This →
+                </button>
+
+                <div className="clutch-modal__nav">
+                  <button
+                    type="button"
+                    className="clutch-modal__nav-btn"
+                    onClick={() =>
+                      setActiveShotIdx((prev) => (prev - 1 + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length)
+                    }
+                  >
+                    <ChevronLeft size={16} /> Prev
+                  </button>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 800 }}>
+                    {activeShotIdx + 1} / {SHOWCASE_ITEMS.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="clutch-modal__nav-btn"
+                    onClick={() => setActiveShotIdx((prev) => (prev + 1) % SHOWCASE_ITEMS.length)}
+                  >
+                    Next <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
