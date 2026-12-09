@@ -4,7 +4,7 @@
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
-    var myEmail = Session.getEffectiveUser().getEmail() || data.notifyEmail;
+    var myEmail = data.notifyEmail || 'YOUR_EMAIL@gmail.com';
 
     // 1. Send Instant Email Notification
     var subject = '🚨 NEW LEAD: ' + data.name + ' (' + data.requirement + ')';
