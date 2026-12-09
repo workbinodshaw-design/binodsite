@@ -133,11 +133,27 @@ const FAQ_ITEMS = [
   }
 ];
 
+const REQUIREMENT_OPTIONS = [
+  'Website',
+  'Ads (Facebook & Instagram)',
+  'Both (Website + Ads)'
+];
+
+const CALLING_TIME_OPTIONS = [
+  '10:00 AM – 12:00 PM',
+  '12:00 PM – 3:00 PM',
+  '3:00 PM – 6:00 PM',
+  '6:00 PM – 9:00 PM',
+  'Anytime'
+];
+
 const MetaAdsPage = () => {
   const [formData, setFormData] = useState({
-    company: '',
+    name: '',
+    phone: '',
     whatsapp: '',
-    budget: ''
+    requirement: '',
+    callingTime: ''
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -268,14 +284,14 @@ const MetaAdsPage = () => {
                   </div>
                   <h2 className="clutch-display clutch-display--md">Audit Request Received!</h2>
                   <p>
-                    Thank you, <strong>{formData.company}</strong>. Team CastFlow will send your 3-point Meta Ads &amp; WhatsApp audit to <strong>{formData.whatsapp}</strong> within 24 hours.
+                    Thank you, <strong>{formData.name}</strong>. Team CastFlow will reach out on <strong>{formData.whatsapp || formData.phone}</strong> within 24 hours.
                   </p>
                   <button
                     type="button"
                     className="clutch-btn"
                     onClick={() => {
                       setSubmitted(false);
-                      setFormData({ company: '', whatsapp: '', budget: '' });
+                      setFormData({ name: '', phone: '', whatsapp: '', requirement: '', callingTime: '' });
                     }}
                   >
                     Submit Another Request
@@ -285,7 +301,7 @@ const MetaAdsPage = () => {
                 <>
                   <div className="clutch-form-card__head">
                     <div>
-                      <h2>Your 3-Point Audit</h2>
+                      <h2>Get Started</h2>
                     </div>
                     <div className="clutch-form-visual" aria-hidden="true">
                       <svg viewBox="0 0 72 72" width="68" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -304,46 +320,78 @@ const MetaAdsPage = () => {
 
                   <form onSubmit={handleSubmit} className="clutch-form">
                     <div className="clutch-field-group">
-                      <label htmlFor="cf-company">Business Name *</label>
+                      <label htmlFor="cf-name">Name *</label>
                       <input
-                        id="cf-company"
-                        name="company"
+                        id="cf-name"
+                        name="name"
                         type="text"
                         required
-                        placeholder="Your business name"
-                        value={formData.company}
+                        placeholder="Your full name"
+                        value={formData.name}
                         onChange={handleChange}
                       />
                     </div>
 
                     <div className="clutch-field-group">
-                      <label htmlFor="cf-whatsapp">WhatsApp Number *</label>
+                      <label htmlFor="cf-phone">Phone Number *</label>
+                      <input
+                        id="cf-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={formData.phone}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="clutch-field-group">
+                      <label htmlFor="cf-whatsapp">WhatsApp Number (Optional)</label>
                       <input
                         id="cf-whatsapp"
                         name="whatsapp"
                         type="tel"
-                        required
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 98765 43210 (if different)"
                         value={formData.whatsapp}
                         onChange={handleChange}
                       />
                     </div>
 
                     <div className="clutch-field-group">
-                      <label htmlFor="cf-budget">Monthly Ad Budget *</label>
+                      <label htmlFor="cf-requirement">Requirement *</label>
                       <select
-                        id="cf-budget"
-                        name="budget"
+                        id="cf-requirement"
+                        name="requirement"
                         required
-                        value={formData.budget}
+                        value={formData.requirement}
                         onChange={handleChange}
                       >
                         <option value="" disabled>
-                          Select your range
+                          Select Website or Ads
                         </option>
-                        {BUDGET_OPTIONS.map((opt) => (
+                        {REQUIREMENT_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>
                             {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="clutch-field-group">
+                      <label htmlFor="cf-calling-time">Preferred Calling Time *</label>
+                      <select
+                        id="cf-calling-time"
+                        name="callingTime"
+                        required
+                        value={formData.callingTime}
+                        onChange={handleChange}
+                      >
+                        <option value="" disabled>
+                          Select calling time
+                        </option>
+                        {CALLING_TIME_OPTIONS.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
                           </option>
                         ))}
                       </select>
@@ -352,7 +400,7 @@ const MetaAdsPage = () => {
                     {errorMsg && <p className="clutch-form__error">{errorMsg}</p>}
 
                     <button type="submit" className="clutch-btn" disabled={submitting}>
-                      {submitting ? 'Sending...' : 'Send My Audit'}
+                      {submitting ? 'Submitting...' : 'Submit'}
                     </button>
 
                     <p className="clutch-form__note">
