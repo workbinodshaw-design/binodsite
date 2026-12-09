@@ -4,7 +4,7 @@
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
-    var myEmail = Session.getActiveUser().getEmail();
+    var myEmail = Session.getEffectiveUser().getEmail() || data.notifyEmail;
 
     // 1. Send Instant Email Notification
     var subject = 'New Meta Ads Lead: ' + data.name + ' (' + data.requirement + ')';

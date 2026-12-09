@@ -135,6 +135,7 @@ export default async function handler(req, res) {
           whatsapp: whatsapp || phone,
           requirement,
           callingTime,
+          notifyEmail: process.env.NOTIFY_EMAIL || '',
           eventStartIso: startIso,
           eventEndIso: endIso
         })
