@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { collection, getDocs, onSnapshot, orderBy, query, doc, updateDoc, setDoc, deleteDoc, where } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { db, auth } from '../firebase';
-import { RefreshCw, LogOut, Shield, Users, Lock, Trash2, Plus, Briefcase, Activity, CheckCircle2, Inbox, Zap, Archive, BarChart2, BadgeCheck, LifeBuoy, Mail, MessageSquare, Bell, Phone, Clock, Megaphone } from 'lucide-react';
+import { RefreshCw, LogOut, Shield, Users, Lock, Trash2, Plus, Briefcase, Activity, CheckCircle2, Inbox, Zap, Archive, BarChart2, BadgeCheck, LifeBuoy, Mail, MessageSquare, Bell, Phone, Clock, Megaphone, Calendar } from 'lucide-react';
 import EmployeeAdminPanel from '../components/admin/EmployeeAdminPanel';
 
 const TicketCard = ({ ticket, onStatusChange, onNoteChange }) => {
@@ -927,6 +927,14 @@ const AdminDashboard = () => {
                             <MessageSquare size={15} /> WhatsApp
                           </a>
                         )}
+                        <a
+                          href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Call Lead: ${lead.name || 'Prospect'} (${lead.requirement || 'Meta Ads'})`)}&details=${encodeURIComponent(`Phone: ${lead.phone || ''}\nWhatsApp: ${lead.whatsapp || lead.phone || ''}\nRequirement: ${lead.requirement || ''}\nPreferred Time: ${lead.callingTime || 'Anytime'}`)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{ flex: 1, textAlign: 'center', padding: '0.65rem', borderRadius: '10px', background: '#8a2be2', color: '#fff', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                        >
+                          <Calendar size={15} /> Calendar
+                        </a>
                       </div>
 
                       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingTop: '4px', borderTop: '1px solid rgba(0,0,0,0.06)' }}>

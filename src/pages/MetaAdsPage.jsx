@@ -237,6 +237,11 @@ const MetaAdsPage = () => {
       };
       const ok = await saveLeadToDatabase(payload, 'meta_ads_landing');
       if (ok) {
+        fetch('/api/notify-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
         localStorage.setItem('cf_meta_last_submit', String(Date.now()));
         setSubmitted(true);
       } else {
