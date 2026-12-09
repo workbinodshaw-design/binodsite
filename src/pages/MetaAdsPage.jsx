@@ -135,12 +135,9 @@ const FAQ_ITEMS = [
 
 const MetaAdsPage = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    whatsapp: '',
-    email: '',
     company: '',
-    budget: BUDGET_OPTIONS[1],
-    goal: GOAL_OPTIONS[0]
+    whatsapp: '',
+    budget: ''
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -245,99 +242,40 @@ const MetaAdsPage = () => {
       </header>
 
       <main>
-        {/* Hero with Curved Fanned 5-Site Showcase + Floating ROAS Visuals + Front Lead Form */}
+        {/* Hero: Clean Top Headline + CTA + 3-Point Audit Form */}
         <section className="clutch-hero">
-          <div className="clutch-wrap clutch-hero__grid">
-            <div>
-              <span className="clutch-label">CastFlow Meta Ads Engine</span>
+          <div className="clutch-wrap clutch-hero__center">
+            <div className="clutch-hero__top">
+              <span className="clutch-label" style={{ marginBottom: 0 }}>CastFlow Meta Ads</span>
               <h1 className="clutch-display clutch-display--hero">
-                Stop burning ad spend.{' '}
-                <span className="clutch-scribble">Book real buyers.</span>
+                Getting enquiries{' '}
+                <span className="clutch-hero__accent clutch-scribble">but no bookings?</span>
               </h1>
-              <p className="clutch-hero__sub">
-                Scroll-stopping Meta Ads, custom landing pages, and a 60-second WhatsApp AI closer—built as one growth machine.
+              <p className="clutch-hero__sub" style={{ margin: 0 }}>
+                Get 3 fixes for your ads, landing page and WhatsApp follow-up.
               </p>
-
-              {/* Curved Fanned 5-Website Showcase + Floating Meta Ads Visuals */}
-              <div className="clutch-hero-stage">
-                <div className="clutch-hero-stage__floats">
-                  <div className="clutch-float-card">
-                    <svg width="42" height="24" viewBox="0 0 42 24" fill="none" aria-hidden="true">
-                      <path
-                        d="M2 20L12 14L21 16L31 7L40 3"
-                        stroke="#c21a1d"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <circle cx="40" cy="3" r="2.5" fill="#e9ac10" stroke="#311718" strokeWidth="1.5" />
-                    </svg>
-                    <div>
-                      <div className="clutch-float-card__val">4.8x ROAS</div>
-                      <div className="clutch-float-card__lbl">Upward Growth</div>
-                    </div>
-                  </div>
-
-                  <span className="clutch-float-badge">
-                    <Zap size={14} strokeWidth={2.6} />
-                    &lt;60s AI Reply
-                  </span>
-
-                  <span className="clutch-float-badge">
-                    <TrendingUp size={14} strokeWidth={2.6} />
-                    +3.4x Booked Calls
-                  </span>
-                </div>
-
-                <div className="clutch-hero-fan" role="list" aria-label="Client website designs">
-                  {SHOWCASE_ITEMS.map((shot, idx) => (
-                    <button
-                      key={shot.title}
-                      type="button"
-                      className="clutch-fan-card"
-                      onClick={() => setActiveShotIdx(idx)}
-                      aria-label={`Preview ${shot.title} — ${shot.sub}`}
-                    >
-                      <img
-                        src={shot.img}
-                        alt={shot.title}
-                        className="clutch-fan-card__img"
-                      />
-                      <span className="clutch-fan-card__tag">Preview ↗</span>
-                    </button>
-                  ))}
-                </div>
-
-                <p className="clutch-hero-fan__hint">
-                  Click any site above to preview the live design &amp; funnel
-                </p>
-              </div>
+              <a href="#lead-form" className="clutch-btn clutch-hero__cta">
+                Get My Free Audit ↓
+              </a>
             </div>
 
-            {/* Front-and-Center Lead Form */}
+            {/* 3-Point Audit Lead Form */}
             <div id="lead-form" className="clutch-form-card">
               {submitted ? (
                 <div className="clutch-form-success">
                   <div className="clutch-form-success__icon">
                     <Check size={28} strokeWidth={2.8} />
                   </div>
-                  <h2 className="clutch-display clutch-display--md">Request Received!</h2>
+                  <h2 className="clutch-display clutch-display--md">Audit Request Received!</h2>
                   <p>
-                    Thank you, <strong>{formData.name}</strong>. Team CastFlow will review your ad goals and message you on <strong>{formData.whatsapp}</strong> within 24 hours.
+                    Thank you, <strong>{formData.company}</strong>. Team CastFlow will send your 3-point Meta Ads &amp; WhatsApp audit to <strong>{formData.whatsapp}</strong> within 24 hours.
                   </p>
                   <button
                     type="button"
                     className="clutch-btn"
                     onClick={() => {
                       setSubmitted(false);
-                      setFormData({
-                        name: '',
-                        whatsapp: '',
-                        email: '',
-                        company: '',
-                        budget: BUDGET_OPTIONS[1],
-                        goal: GOAL_OPTIONS[0]
-                      });
+                      setFormData({ company: '', whatsapp: '', budget: '' });
                     }}
                   >
                     Submit Another Request
@@ -347,8 +285,7 @@ const MetaAdsPage = () => {
                 <>
                   <div className="clutch-form-card__head">
                     <div>
-                      <h2>Get Your Free Ad Audit</h2>
-                      <p>Drop your details below and get a custom Meta Ads &amp; funnel plan.</p>
+                      <h2>Your 3-Point Audit</h2>
                     </div>
                     <div className="clutch-form-visual" aria-hidden="true">
                       <svg viewBox="0 0 72 72" width="68" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -366,111 +303,61 @@ const MetaAdsPage = () => {
                   </div>
 
                   <form onSubmit={handleSubmit} className="clutch-form">
-                    <div className="clutch-form__row">
-                      <div className="clutch-field-group">
-                        <label htmlFor="cf-name">Full Name *</label>
-                        <input
-                          id="cf-name"
-                          name="name"
-                          type="text"
-                          required
-                          placeholder="Your name"
-                          value={formData.name}
-                          onChange={handleChange}
-                        />
-                      </div>
-
-                      <div className="clutch-field-group">
-                        <label htmlFor="cf-whatsapp">WhatsApp Number *</label>
-                        <input
-                          id="cf-whatsapp"
-                          name="whatsapp"
-                          type="tel"
-                          required
-                          placeholder="+91 98765 43210"
-                          value={formData.whatsapp}
-                          onChange={handleChange}
-                        />
-                      </div>
+                    <div className="clutch-field-group">
+                      <label htmlFor="cf-company">Business Name *</label>
+                      <input
+                        id="cf-company"
+                        name="company"
+                        type="text"
+                        required
+                        placeholder="Your business name"
+                        value={formData.company}
+                        onChange={handleChange}
+                      />
                     </div>
 
-                    <div className="clutch-form__row">
-                      <div className="clutch-field-group">
-                        <label htmlFor="cf-email">Email *</label>
-                        <input
-                          id="cf-email"
-                          name="email"
-                          type="email"
-                          required
-                          placeholder="you@brand.com"
-                          value={formData.email}
-                          onChange={handleChange}
-                        />
-                      </div>
-
-                      <div className="clutch-field-group">
-                        <label htmlFor="cf-company">Business / Brand Name *</label>
-                        <input
-                          id="cf-company"
-                          name="company"
-                          type="text"
-                          required
-                          placeholder="Your brand name"
-                          value={formData.company}
-                          onChange={handleChange}
-                        />
-                      </div>
+                    <div className="clutch-field-group">
+                      <label htmlFor="cf-whatsapp">WhatsApp Number *</label>
+                      <input
+                        id="cf-whatsapp"
+                        name="whatsapp"
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={formData.whatsapp}
+                        onChange={handleChange}
+                      />
                     </div>
 
-                    <div className="clutch-form__row">
-                      <div className="clutch-field-group">
-                        <label htmlFor="cf-budget">Monthly Ad Budget</label>
-                        <select
-                          id="cf-budget"
-                          name="budget"
-                          value={formData.budget}
-                          onChange={handleChange}
-                        >
-                          {BUDGET_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="clutch-field-group">
-                        <label htmlFor="cf-goal">Primary Goal</label>
-                        <select
-                          id="cf-goal"
-                          name="goal"
-                          value={formData.goal}
-                          onChange={handleChange}
-                        >
-                          {GOAL_OPTIONS.map((g) => (
-                            <option key={g} value={g}>
-                              {g}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    <div className="clutch-field-group">
+                      <label htmlFor="cf-budget">Monthly Ad Budget *</label>
+                      <select
+                        id="cf-budget"
+                        name="budget"
+                        required
+                        value={formData.budget}
+                        onChange={handleChange}
+                      >
+                        <option value="" disabled>
+                          Select your range
+                        </option>
+                        {BUDGET_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     {errorMsg && <p className="clutch-form__error">{errorMsg}</p>}
 
                     <button type="submit" className="clutch-btn" disabled={submitting}>
-                      {submitting ? (
-                        'Submitting...'
-                      ) : (
-                        <>
-                          Get Free Ad Audit <ArrowRight size={20} strokeWidth={2.5} />
-                        </>
-                      )}
+                      {submitting ? 'Sending...' : 'Send My Audit'}
                     </button>
 
                     <p className="clutch-form__note">
                       <ShieldCheck size={14} />
-                      <span>100% confidential. No spam, ever.</span>
+                      <span>Delivered on WhatsApp.</span>
                     </p>
                   </form>
                 </>
@@ -487,6 +374,59 @@ const MetaAdsPage = () => {
             ))}
           </div>
         </div>
+
+        {/* Campaign Spotlights (One by One) + WhatsApp Follow-Up Example */}
+        <section id="showcase" className="clutch-field clutch-field--sky clutch-seam">
+          <div className="clutch-wrap">
+            <div className="clutch-spotlight-stack">
+              {SHOWCASE_ITEMS.map((shot, idx) => (
+                <button
+                  key={shot.title}
+                  type="button"
+                  className="clutch-spotlight-card"
+                  onClick={() => setActiveShotIdx(idx)}
+                  aria-label={`Preview ${shot.title} — ${shot.sub}`}
+                >
+                  <span className="clutch-label" style={{ marginBottom: 0 }}>
+                    Campaign Spotlight
+                  </span>
+                  <h2 className="clutch-display clutch-display--md">{shot.title}</h2>
+                  <div className="clutch-spotlight-card__media">
+                    <img src={shot.img} alt={shot.title} loading="lazy" />
+                  </div>
+                  <div className="clutch-spotlight-card__foot">
+                    <span>{shot.sub}</span>
+                    <span className="clutch-shot-card__tag">Preview ↗</span>
+                  </div>
+                </button>
+              ))}
+
+              {/* See The Follow-Up Card */}
+              <div className="clutch-wa-card">
+                <span className="clutch-label" style={{ marginBottom: 0 }}>
+                  See The Follow-Up
+                </span>
+                <div className="clutch-wa-thread" aria-label="Sample WhatsApp automated follow-up">
+                  <div className="clutch-wa-bubble clutch-wa-bubble--in">
+                    <span>Hi, can I book a consultation?</span>
+                    <span className="clutch-wa-time">11:02 AM</span>
+                  </div>
+                  <div className="clutch-wa-bubble clutch-wa-bubble--out">
+                    <span>Sure! Morning or afternoon?</span>
+                    <span className="clutch-wa-time">11:03 AM ✓✓</span>
+                  </div>
+                  <div className="clutch-wa-bubble clutch-wa-bubble--in">
+                    <span>Afternoon works.</span>
+                    <span className="clutch-wa-time">11:05 AM</span>
+                  </div>
+                </div>
+                <a href="#results" className="clutch-btn clutch-btn--mustard">
+                  ▶ See Performance Results
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Meta Ads Performance Visuals */}
         <section id="results" className="clutch-field clutch-field--sky clutch-seam">
