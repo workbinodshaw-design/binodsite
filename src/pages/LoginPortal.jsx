@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Lock, User } from 'lucide-react';
 
 const LoginPortal = () => {
@@ -89,6 +89,13 @@ const LoginPortal = () => {
           <button type="submit" disabled={loading} className="btn btn-primary" style={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
             <Lock size={18} /> {loading ? 'Processing...' : 'Secure Login'}
           </button>
+          <p style={{ marginTop: '1rem', fontSize: '0.78rem', color: '#666', lineHeight: 1.5, textAlign: 'center' }}>
+            By logging in, you agree to our{' '}
+            <Link to="/terms" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Terms &amp; Conditions</Link>,{' '}
+            <Link to="/disclaimer" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Disclaimer</Link>,{' '}
+            <Link to="/privacy" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Privacy Policy</Link>, and{' '}
+            <Link to="/refund-policy" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Refund Policy</Link>.
+          </p>
         </form>
       </div>
     </div>

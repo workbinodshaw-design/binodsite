@@ -286,6 +286,13 @@ const ContactPage = () => {
                     <>Submit Request <Send size={18} /></>
                   )}
                 </button>
+                <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.78rem', color: '#666', lineHeight: 1.5, textAlign: 'center' }}>
+                  By submitting a project request, you agree to our{' '}
+                  <Link to="/terms" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Terms &amp; Conditions</Link>,{' '}
+                  <Link to="/disclaimer" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Disclaimer</Link>,{' '}
+                  <Link to="/privacy" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Privacy Policy</Link>, and{' '}
+                  <Link to="/refund-policy" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Refund Policy</Link>.
+                </p>
               </form>
             ) : (
               <div style={{ textAlign: 'center', padding: '3rem 0' }}>

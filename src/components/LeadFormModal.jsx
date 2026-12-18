@@ -205,6 +205,13 @@ const LeadFormModal = ({ serviceName, onClose }) => {
               <button type="submit" className="btn btn-primary submit-btn">
                 Send Request <Send size={18} />
               </button>
+              <p style={{ marginTop: '0.75rem', fontSize: '0.78rem', color: '#666', lineHeight: 1.5, textAlign: 'center' }}>
+                By submitting a project request, you agree to our{' '}
+                <Link to="/terms" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Terms &amp; Conditions</Link>,{' '}
+                <Link to="/disclaimer" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Disclaimer</Link>,{' '}
+                <Link to="/privacy" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Privacy Policy</Link>, and{' '}
+                <Link to="/refund-policy" style={{ color: '#1A73E8', textDecoration: 'underline' }}>Refund Policy</Link>.
+              </p>
             </form>
           </>
         ) : (

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Server, Lock } from 'lucide-react';
 
 const TeamLogin = () => {
@@ -129,6 +129,13 @@ const TeamLogin = () => {
           <button type="submit" disabled={loading} style={{ width: '100%', padding: '1rem', background: '#38bdf8', color: '#000', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', marginTop: '1rem' }}>
             <Lock size={18} /> {loading ? 'Verifying...' : (isFirstTime ? 'Set up account' : 'Authenticate')}
           </button>
+          <p style={{ marginTop: '1rem', fontSize: '0.78rem', color: '#888', lineHeight: 1.5, textAlign: 'center' }}>
+            By logging in, you agree to our{' '}
+            <Link to="/terms" style={{ color: '#38bdf8', textDecoration: 'underline' }}>Terms &amp; Conditions</Link>,{' '}
+            <Link to="/disclaimer" style={{ color: '#38bdf8', textDecoration: 'underline' }}>Disclaimer</Link>,{' '}
+            <Link to="/privacy" style={{ color: '#38bdf8', textDecoration: 'underline' }}>Privacy Policy</Link>, and{' '}
+            <Link to="/refund-policy" style={{ color: '#38bdf8', textDecoration: 'underline' }}>Refund Policy</Link>.
+          </p>
         </form>
 
         <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>

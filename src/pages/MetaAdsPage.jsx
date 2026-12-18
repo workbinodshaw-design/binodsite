@@ -449,7 +449,13 @@ const MetaAdsPage = () => {
 
                     <p className="clutch-form__note">
                       <ShieldCheck size={14} />
-                      <span>Delivered on WhatsApp.</span>
+                      <span>
+                        By submitting, you agree to our{' '}
+                        <a href="/terms" style={{ color: 'inherit', textDecoration: 'underline' }}>Terms</a>,{' '}
+                        <a href="/disclaimer" style={{ color: 'inherit', textDecoration: 'underline' }}>Disclaimer</a>,{' '}
+                        <a href="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy</a> &amp;{' '}
+                        <a href="/refund-policy" style={{ color: 'inherit', textDecoration: 'underline' }}>Refund Policy</a>.
+                      </span>
                     </p>
                   </form>
                 </>
