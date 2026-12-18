@@ -2,16 +2,16 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const SEO = ({ title, description, keywords, url }) => {
-  const siteName = "CastFlow";
-  const defaultDescription = "CastFlow is a premier Digital Marketing and AI Automation Agency. We build high-performance web applications, automate business workflows, and develop autonomous AI systems that drive growth globally.";
-  const defaultKeywords = "Digital Marketing Agency, AI Automation Services, React Developer India, Custom CRM Development, AI Agent Developer, n8n Automation, Make.com Expert, Full Stack Web Development";
+  const siteName = "CastFlow | Student-Led Technology & Creative Initiative";
+  const defaultDescription = "CastFlow is an independent, student-led technology and creative initiative where students collaborate, explore new technologies, gain practical experience and build their professional portfolios through real-world projects.";
+  const defaultKeywords = "CastFlow, Student-Led Technology Initiative, Creative Initiative, Student Portfolio, Web Development, AI Automation, Collaborative Learning";
 
-  const seoTitle = title ? `${title} | ${siteName}` : siteName;
+  const seoTitle = title ? `${title} | CastFlow` : siteName;
   const seoDescription = description || defaultDescription;
   const seoKeywords = keywords || defaultKeywords;
   const canonicalUrl = `https://www.castflow.in${url || ''}`;
 
-  // Organization Schema for Google Knowledge Graph
+  // Organization Schema
   const schemaOrgJSONLD = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -25,42 +25,40 @@ const SEO = ({ title, description, keywords, url }) => {
     ]
   };
 
-  // Professional Service / Agency Schema for SEO
+  // Initiative & Areas of Expertise Schema for SEO
   const schemaServiceJSONLD = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Organization",
     "name": "CastFlow",
     "image": "https://www.castflow.in/logo.png",
     "url": "https://www.castflow.in",
-    "priceRange": "$$",
-    "description": "Top Web Development, Digital Marketing, and AI Automation Agency. We build premium websites and run scalable marketing campaigns.",
-    "areaServed": ["India", "United States", "United Kingdom", "Global"],
+    "description": "Independent student-led technology and creative initiative focused on practical learning, web development, AI automation, and portfolio building.",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Agency Services",
+      "name": "Areas of Expertise",
       "itemListElement": [
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Web Development Services",
-            "description": "Custom website development, React/Next.js web apps, and eCommerce solutions."
+            "name": "Web Development",
+            "description": "Custom website development, React web applications, and digital portfolio projects."
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Digital Marketing Services",
-            "description": "SEO, Social Media Marketing, Performance Marketing, and Growth Hacking."
+            "name": "Digital Strategy",
+            "description": "SEO, content strategy, and collaborative digital growth experiments."
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "AI Automation Agency Services",
-            "description": "Business process automation, intelligent chatbots, and AI integration."
+            "name": "AI Automation",
+            "description": "Business workflow automation, intelligent chatbots, and practical AI integration."
           }
         }
       ]

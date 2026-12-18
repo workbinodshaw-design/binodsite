@@ -45,20 +45,6 @@ const albums = [
     ]
   },
   {
-    id: 'healthians',
-    name: 'BookHealthians',
-    tag: 'healthcare',
-    images: [
-      { id: 'h1', src: '/gallery/healthians_mobile.png', alt: 'BookHealthians 1' },
-      { id: 'h2', src: '/gallery/healthians_admin.png', alt: 'BookHealthians 2' },
-      { id: 'h3', src: '/gallery/Screenshot 2026-08-04 220322.png', alt: 'BookHealthians 3' },
-      { id: 'h4', src: '/gallery/Screenshot 2026-08-04 220255.png', alt: 'BookHealthians 4' },
-      { id: 'h5', src: '/gallery/Screenshot 2026-08-04 220236.png', alt: 'BookHealthians 5' },
-      { id: 'h6', src: '/gallery/www.bookhealthians.in_(Samsung Galax.png', alt: 'BookHealthians 6' },
-      { id: 'h7', src: '/gallery/Screenshot 2026-08-04 224343.png', alt: 'BookHealthians 7' }
-    ]
-  },
-  {
     id: 'ai-verse',
     name: 'AIVerse Hub 2.0',
     tag: 'ai',

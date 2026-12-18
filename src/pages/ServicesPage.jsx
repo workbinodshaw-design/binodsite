@@ -12,16 +12,16 @@ const ServicesPage = () => {
   return (
     <>
       <SEO 
-        title="Our Services | Custom Web Development & AI Automation"
-        description="CastFlow provides custom Full Stack Web Development, MVP Development, CRM Solutions, and AI Automation Services to help you scale fast."
-        keywords="Web Development Services, MVP Builders, Software Agency India, AI Workflow Automation, React JS Developers, Node JS Backend"
+        title="Areas of Expertise | Web Development & AI Automation"
+        description="Explore CastFlow's areas of expertise in Full Stack Web Development, MVP Prototyping, and AI Automation through student-led collaboration."
+        keywords="Areas of Expertise, Web Development, MVP Builders, Student-Led Technology Initiative, AI Workflow Automation, React JS Developers"
         url="/services"
       />
       <div style={{ padding: '6rem 1.5rem', maxWidth: '1200px', margin: '0 auto', minHeight: '100vh', background: '#fff' }}>
         
         {/* Page Header */}
         <div className="" style={{ textAlign: 'center', marginBottom: '6rem' }}>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '2px', marginBottom: '2rem', color: '#1A1A1A' }}>• OUR EXPERTISE</div>
+          <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '2px', marginBottom: '2rem', color: '#1A1A1A' }}>• AREAS OF EXPERTISE</div>
           <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)', fontWeight: 500, lineHeight: 1.1, letterSpacing: '-1.5px', maxWidth: '800px', margin: '0 auto 1.5rem auto', color: '#1A1A1A' }}>
             Scale with <span style={{ color: '#1A73E8' }}>certainty.</span>
           </h1>

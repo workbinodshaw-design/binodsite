@@ -45,7 +45,7 @@ const InteractiveDemo = () => {
         setMessages([
           { 
             sender: 'ai', 
-            text: `Hey there! 👋 I saw you commented "${newComment}". I'm the AI Assistant for the agency. Are you looking to automate your workflow or build a custom web app?` 
+            text: `Hey there! 👋 I saw you commented "${newComment}". I'm the AI Assistant for CastFlow. Are you looking to automate your workflow or collaborate on a custom web app?` 
           }
         ]);
       }, 1500);
@@ -79,7 +79,7 @@ const InteractiveDemo = () => {
               <div className="ig-profile-pic">
                 <Bot size={16} color="#fff" />
               </div>
-              <div className="ig-username">castflow_agency</div>
+              <div className="ig-username">castflow_initiative</div>
             </div>
             
             <div className="ig-post-image flex-center">
@@ -98,7 +98,7 @@ const InteractiveDemo = () => {
 
             <div className="ig-comments-section">
               <div className="ig-caption">
-                <strong>castflow_agency</strong> We just unlocked a massive new AI automation strategy. Drop a comment to get it!
+                <strong>castflow_initiative</strong> We just unlocked a massive new AI automation strategy. Drop a comment to get it!
               </div>
               {comments.map((c, i) => (
                 <div key={i} className="ig-comment">
@@ -158,7 +158,7 @@ const InteractiveDemo = () => {
               <div className="ig-profile-pic small" style={{ marginLeft: '10px' }}>
                 <Bot size={14} color="#fff" />
               </div>
-              <div className="ig-username" style={{ marginLeft: '10px' }}>castflow_agency</div>
+              <div className="ig-username" style={{ marginLeft: '10px' }}>castflow_initiative</div>
             </div>
 
             <div className="dm-chat-area">

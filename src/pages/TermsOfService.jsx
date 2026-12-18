@@ -35,14 +35,14 @@ const TermsOfService = () => {
             <div>
               <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '1rem', color: '#1A1A1A', letterSpacing: '-0.5px' }}>Acceptance</h2>
               <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem' }}>
-                By using CastFlow, you agree to these Terms.
+                CastFlow is an independent, student-led technology and creative initiative focused on practical learning, collaboration, and portfolio building. By using CastFlow or engaging in a project collaboration, you agree to these Terms.
               </p>
             </div>
 
             <div>
-              <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '1rem', color: '#1A1A1A', letterSpacing: '-0.5px' }}>Services</h2>
+              <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '1rem', color: '#1A1A1A', letterSpacing: '-0.5px' }}>Areas of Collaboration</h2>
               <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem', marginBottom: '1rem' }}>
-                CastFlow provides services including:
+                Where CastFlow undertakes project collaborations (including paid collaborations agreed in writing), areas of expertise may include:
               </p>
               <ul style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem', paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <li>Website Development</li>

@@ -17,6 +17,7 @@ const AdminDashboard = React.lazy(() => import('./pages/AdminDashboard'));
 const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = React.lazy(() => import('./pages/TermsOfService'));
 const RefundPolicy = React.lazy(() => import('./pages/RefundPolicy'));
+const DisclaimerPage = React.lazy(() => import('./pages/DisclaimerPage'));
 const RunFestPage = React.lazy(() => import('./pages/RunFestPage'));
 const AboutRunFestPage = React.lazy(() => import('./pages/AboutRunFestPage'));
 const MetaAdsPage = React.lazy(() => import('./pages/MetaAdsPage'));
@@ -62,6 +63,7 @@ function AnimatedMainRoutes() {
         <Route path="/privacy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
         <Route path="/terms" element={<PageTransition><TermsOfService /></PageTransition>} />
         <Route path="/refund-policy" element={<PageTransition><RefundPolicy /></PageTransition>} />
+        <Route path="/disclaimer" element={<PageTransition><DisclaimerPage /></PageTransition>} />
         <Route path="/runfest" element={<PageTransition><RunFestPage /></PageTransition>} />
         <Route path="/about-runfest" element={<PageTransition><AboutRunFestPage /></PageTransition>} />
         

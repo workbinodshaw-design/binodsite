@@ -32,15 +32,6 @@ const PortfolioPage = () => {
       url: '#'
     },
     {
-      id: 12,
-      title: 'BookHealthians Platform',
-      description: 'A comprehensive healthcare and diagnostic test booking platform designed for effortless patient scheduling, lab package browsing, and seamless online booking.',
-      icon: <ExternalLink size={40} color="#00B4DB" />,
-      tags: ['Healthcare App', 'UI/UX', 'Online Booking'],
-      color: 'rgba(0, 180, 219, 0.1)',
-      url: 'https://www.bookhealthians.in'
-    },
-    {
       id: 11,
       title: 'Water Park Experience',
       description: 'A vibrant and engaging web experience for a water park. Features dynamic layouts, refreshing design elements, and interactive sections.',
@@ -170,9 +161,9 @@ const PortfolioPage = () => {
   return (
     <>
       <SEO 
-        title="Our Portfolio | Web Development & AI Projects"
-        description="See our latest work in React development, full-stack applications, and custom AI workflow automation using n8n."
-        keywords="Web Development Portfolio, React Projects, AI Automation Case Studies, Custom Software Agency"
+        title="Featured Projects | Web Development & AI Automation"
+        description="Explore featured student-led projects in React development, full-stack web apps, and custom AI workflow automation."
+        keywords="Student Portfolio, Web Development Projects, AI Automation Case Studies, CastFlow Initiative"
         url="/portfolio"
       />
       <div className="portfolio-page" style={{ paddingTop: '80px', minHeight: '100vh', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
@@ -183,7 +174,7 @@ const PortfolioPage = () => {
           <div style={{ position: 'relative', zIndex: 1, maxWidth: '800px', margin: '0 auto' }}>
             <div className="badge" style={{ margin: '0 auto 2rem auto', display: 'inline-flex' }}>
               <div className="badge-dot"></div>
-              DIGITAL AGENCY • AUTOMATION EXPERTS
+              STUDENT-LED INITIATIVE • PORTFOLIO SHOWCASE
             </div>
             <h1 style={{ fontSize: '4rem', fontWeight: '800', lineHeight: '1.1', marginBottom: '1.5rem', letterSpacing: '-1px' }}>
               Welcome to <span className="gradient-text">CastFlow</span>
@@ -218,13 +209,13 @@ const PortfolioPage = () => {
             <div style={{ flex: '1 1 auto', width: '100%' }}>
               <h2 style={{ fontSize: isMobile ? '1.5rem' : '2.5rem', marginBottom: '1.5rem' }}>About CastFlow</h2>
               <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                CastFlow is a high-impact digital agency delivering forward-thinking digital solutions. We specialize in high-performance <strong style={{ color: 'var(--text-primary)' }}>Web Design & Development</strong> and intelligent <strong style={{ color: 'var(--text-primary)' }}>AI Automation</strong>.
+                CastFlow is an independent, student-led technology and creative initiative where students collaborate, explore new technologies, gain practical experience and build their professional portfolios through real-world projects.
               </p>
               <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                Our mission is to help modern businesses operate at lightning speed by connecting bespoke frontend experiences with autonomous backend workflows.
+                Our student contributors focus on practical learning across <strong style={{ color: 'var(--text-primary)' }}>Web Design &amp; Development</strong> and <strong style={{ color: 'var(--text-primary)' }}>AI Automation</strong>.
               </p>
               <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '2.5rem' }}>
-                From custom customer portals and high-converting marketing funnels to smart workflow bots and intelligent data parsers, we build technology that scales with your ambition.
+                From interactive web portals and UI prototypes to smart workflow automations and data tools, each project reflects hands-on experimentation and collaborative growth.
               </p>
               
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>

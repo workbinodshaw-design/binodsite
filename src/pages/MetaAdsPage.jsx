@@ -67,23 +67,7 @@ const SHOWCASE_ITEMS = [
     title: 'CastFlow AI',
     sub: 'Agency & AI Automation Platform',
     breakdown:
-      'Conversion-focused SaaS & agency landing system pairing interactive product proof with automated lead qualification.'
-  },
-  {
-    img: '/showcase/urgigo-web.jpg',
-    tag: 'Healthcare Web',
-    title: 'Urgigo Care',
-    sub: 'Healthcare Editorial Web Experience',
-    breakdown:
-      'Trust-first editorial layout built for patient acquisition campaigns, guiding visitors straight to appointment booking.'
-  },
-  {
-    img: '/showcase/urgigo-app.jpg',
-    tag: 'Mobile App UI',
-    title: 'Urgigo Patient App',
-    sub: 'Mobile App UI & Launch Page',
-    breakdown:
-      'Mobile-first app showcase and install funnel engineered for Meta app-install and re-engagement campaigns.'
+      'Conversion-focused SaaS & initiative landing system pairing interactive product proof with automated lead qualification.'
   }
 ];
 

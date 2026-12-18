@@ -35,7 +35,7 @@ const PrivacyPolicy = () => {
             <div>
               <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '1rem', color: '#1A1A1A', letterSpacing: '-0.5px' }}>1. Introduction</h2>
               <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem' }}>
-                Welcome to CastFlow ("CastFlow", "we", "our", or "us"). We value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and protect your information when you use our website or services.
+                Welcome to CastFlow (&quot;CastFlow&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), an independent, student-led technology and creative initiative. We value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and protect your information when you use our website, submit project inquiries, or collaborate with us.
               </p>
               <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem', marginTop: '1rem' }}>
                 By using our website, you agree to this Privacy Policy.

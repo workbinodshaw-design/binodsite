@@ -45,9 +45,9 @@ const WebDevService = () => {
   return (
     <>
       <SEO 
-        title="Custom Web Development & MVP Agency India"
-        description="We build high-performance React applications, custom CRM dashboards, and e-commerce platforms. Lightning fast and built to scale."
-        keywords="Web Developer India, React JS Developer, Next.js Expert, MVP Development, Custom CRM, High Performance Websites"
+        title="Web Development | CastFlow Student-Led Initiative"
+        description="Explore our web development expertise including React applications, custom dashboards, and interactive portfolio builds."
+        keywords="Web Development, React JS, MVP Prototyping, Custom Web Apps, Student Portfolio"
         url="/services/web-development"
       />
       <div style={{ padding: '6rem 1.5rem', maxWidth: '1200px', margin: '0 auto', minHeight: '100vh' }}>

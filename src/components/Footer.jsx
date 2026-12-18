@@ -66,7 +66,7 @@ const Footer = () => {
               <span style={{ fontSize: '1.3rem', fontWeight: 900, letterSpacing: '1px' }}>CASTFLOW</span>
             </div>
             <p style={{ color: '#888', lineHeight: 1.6, fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-              Architecting high-performance web applications, automating business workflows, and building autonomous AI systems that drive growth.
+              CastFlow is an independent, student-led technology and creative initiative where students collaborate, explore new technologies, gain practical experience and build their professional portfolios through real-world projects.
             </p>
             <div style={{ display: 'flex', gap: '1rem' }}>
               <a href="https://instagram.com" target="_blank" rel="noreferrer" style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textDecoration: 'none', transition: 'background 0.2s' }} onMouseOver={e=>e.currentTarget.style.background='rgba(255,255,255,0.1)'} onMouseOut={e=>e.currentTarget.style.background='rgba(255,255,255,0.05)'}>
@@ -83,25 +83,25 @@ const Footer = () => {
 
           {/* Quick Links Col */}
           <div style={{ flex: '1 1 150px' }}>
-            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '1.5rem', color: '#fff' }}>Company</h4>
+            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '1.5rem', color: '#fff' }}>Our Initiative</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', fontSize: '0.9rem' }}>
               <CustomLink to="/" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Home</CustomLink>
-              <CustomLink to="/services" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Services</CustomLink>
+              <CustomLink to="/services" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Areas of Expertise</CustomLink>
               {/* <CustomLink to="/portfolio" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Portfolio</CustomLink> */}
-              <CustomLink to="/team" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Our Team</CustomLink>
+              <CustomLink to="/team" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Contributors</CustomLink>
               <CustomLink to="/pricing" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Pricing</CustomLink>
-              <CustomLink to="/join-team" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Careers / Join Us</CustomLink>
+              <CustomLink to="/join-team" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Collaborate With Us</CustomLink>
               <CustomLink to="/contact" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Contact Us</CustomLink>
             </div>
           </div>
 
-          {/* Services Col */}
+          {/* Areas of Expertise Col */}
           <div style={{ flex: '1 1 150px' }}>
-            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '1.5rem', color: '#fff' }}>Services</h4>
+            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '1.5rem', color: '#fff' }}>Areas of Expertise</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', fontSize: '0.9rem' }}>
               <CustomLink to="/services/ai-automation" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>AI Automation</CustomLink>
               <CustomLink to="/services/web-development" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Web Development</CustomLink>
-              <CustomLink to="/services" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>All Services</CustomLink>
+              <CustomLink to="/services" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>All Areas of Expertise</CustomLink>
             </div>
           </div>
 
@@ -109,16 +109,30 @@ const Footer = () => {
           <div style={{ flex: '1 1 150px' }}>
             <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '1.5rem', color: '#fff' }}>Legal & Portals</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', fontSize: '0.9rem' }}>
+              <CustomLink to="/disclaimer" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Disclaimer</CustomLink>
               <a href="https://privacypolicy.castflow.in" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Privacy Policy</a>
               <CustomLink to="/terms" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Terms of Service</CustomLink>
               <CustomLink to="/refund-policy" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Refund Policy</CustomLink>
               <div style={{ height: '10px' }}></div> {/* Spacer */}
-              <CustomLink to="/client-login" style={{ color: '#38bdf8', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#38bdf8'}>Client Portal</CustomLink>
-              <CustomLink to="/team-login" style={{ color: '#a388ff', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#a388ff'}>Team Portal</CustomLink>
+              <CustomLink to="/client-login" style={{ color: '#38bdf8', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#38bdf8'}>Collaborator Portal</CustomLink>
+              <CustomLink to="/team-login" style={{ color: '#a388ff', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#a388ff'}>Contributor Portal</CustomLink>
               <CustomLink to="/admin-login" style={{ color: '#fbbf24', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#fbbf24'}>Admin Portal</CustomLink>
             </div>
           </div>
 
+        </div>
+
+        {/* Initiative & IP Disclaimer */}
+        <div style={{ padding: '1.25rem 1.5rem', marginBottom: '1.5rem', borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', color: '#9ca3af', fontSize: '0.82rem', lineHeight: 1.65 }}>
+          <p style={{ margin: '0 0 0.6rem 0' }}>
+            CastFlow is an independent, student-led initiative focused on education, practical experience, skill development and portfolio building. Projects displayed on this website represent the work and learning experiences of individual contributors.
+          </p>
+          <p style={{ margin: '0 0 0.6rem 0' }}>
+            All third-party trademarks, logos, brand names and intellectual property belong to their respective owners. Their appearance does not imply any official partnership, affiliation, authorization or endorsement unless expressly stated.
+          </p>
+          <p style={{ margin: 0 }}>
+            For intellectual property concerns, corrections or content removal requests, please <CustomLink to="/contact" style={{ color: '#fff', textDecoration: 'underline' }}>contact us</CustomLink> or review our <CustomLink to="/disclaimer" style={{ color: '#fff', textDecoration: 'underline' }}>Disclaimer</CustomLink>.
+          </p>
         </div>
 
         {/* Bottom Bar */}

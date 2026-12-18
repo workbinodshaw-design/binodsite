@@ -6,10 +6,10 @@ import SEO from '../components/SEO';
 import './HomePage.css';
 
 const galleryImages = [
-  { id: 1, src: '/gallery/healthians_mobile.png', title: 'Healthians App & Mobile UI', category: 'Healthcare • Mobile App', alt: 'Healthians Mobile Booking Interface' },
+  { id: 1, src: '/gallery/astrology_1.png', title: 'Full-Stack Consulting Portal', category: 'Web App • Dashboard', alt: 'Consulting Portal Interface' },
   { id: 2, src: '/gallery/runfest_desktop.png', title: 'RunFest Virtual Challenge', category: 'Sports & Event • Web Design', alt: 'RunFest Hero UI' },
   { id: 3, src: '/gallery/castflow_hero.jpg', title: 'CastFlow AI Automation Portal', category: 'SaaS & AI • Dashboard', alt: 'CastFlow Platform Interface' },
-  { id: 4, src: '/gallery/healthians_admin.png', title: 'Enterprise Ops Admin Cloud', category: 'Internal Tool • Cloud ERP', alt: 'Healthians Admin Dashboard' }
+  { id: 4, src: '/gallery/localhost_2500_ (2).png', title: 'Hospitality & Booking Experience', category: 'Web Design • UI/UX', alt: 'Hospitality Platform Preview' }
 ];
 
 const HomePage = () => {
@@ -73,9 +73,9 @@ const HomePage = () => {
         </div>
       )}
       <SEO 
-        title="Best Web Development & Digital Marketing Agency | CastFlow"
-        description="CastFlow is a top-rated Digital Marketing, Web Development, and AI Automation Agency. We build premium websites, run ROI-driven marketing campaigns, and automate businesses to scale 10x faster."
-        keywords="Web Development Company, Best Digital Marketing Agency, AI Automation Services, Custom Website Builder, Top IT Company, E-commerce Development, SEO Services, Business Automation, CastFlow"
+        title="CastFlow | Student-Led Technology & Creative Initiative"
+        description="CastFlow is an independent, student-led technology and creative initiative where students collaborate, explore new technologies, gain practical experience and build their professional portfolios through real-world projects."
+        keywords="CastFlow, Student-Led Initiative, Technology Initiative, Web Development, AI Automation, Student Portfolio, Collaborative Projects"
         url="/"
       />
 
@@ -88,14 +88,14 @@ const HomePage = () => {
             <h1 className="hero-title" style={{ textAlign: 'center', margin: '0 auto' }}>
               Building the future with<br />AI and strategy
             </h1>
-            <p className="hero-subtitle" style={{ textAlign: 'center', margin: '0 auto 2.5rem', maxWidth: '600px' }}>
-              We help organizations unlock growth and efficiency through data-driven consulting and intelligent automation.
+            <p className="hero-subtitle" style={{ textAlign: 'center', margin: '0 auto 2.5rem', maxWidth: '640px' }}>
+              CastFlow is an independent, student-led technology and creative initiative where students collaborate, explore new technologies, gain practical experience and build their professional portfolios through real-world projects.
             </p>
             
             <div className={isMobile ? "hero-buttons-mobile" : ""} style={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'center' }}>
-              <button className="btn-hollow" onClick={() => navigate('/services')}>EXPLORE SERVICES</button>
+              <button className="btn-hollow" onClick={() => navigate('/services')}>AREAS OF EXPERTISE</button>
               <button className="btn-solid" onClick={() => navigate('/contact')}>
-                BOOK CONSULTATION <div style={{ background: '#1A1A1A', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#C4F042' }}><ArrowUpRight size={14} /></div>
+                DISCUSS A PROJECT <div style={{ background: '#1A1A1A', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#C4F042' }}><ArrowUpRight size={14} /></div>
               </button>
             </div>
           </div>
@@ -363,7 +363,7 @@ const HomePage = () => {
               Designed to Captivate & Convert
             </h2>
             <p style={{ fontSize: '1.05rem', color: '#666', maxWidth: '560px', margin: '0 auto', lineHeight: 1.6 }}>
-              Explore visual snapshots of our deployed client platforms, custom diagnostic ERPs, and automated revenue engines.
+              Explore visual snapshots of our featured projects, custom web platforms, and collaborative automation builds.
             </p>
           </div>
 
@@ -381,7 +381,7 @@ const HomePage = () => {
                 onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 16px 30px -8px rgba(0,0,0,0.16)'; e.currentTarget.style.borderColor = '#38BDF8'; }}
                 onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 6px 18px -4px rgba(0,0,0,0.08)'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)'; }}
               >
-                <img src={import.meta.env.BASE_URL + 'gallery/healthians_mobile.png'} alt="Healthians Mobile" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transition: 'transform 0.5s ease' }} onMouseOver={(e) => e.target.style.transform='scale(1.04)'} onMouseOut={(e) => e.target.style.transform='scale(1)'} />
+                <img src={import.meta.env.BASE_URL + 'gallery/astrology_1.png'} alt="Consulting Portal" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transition: 'transform 0.5s ease' }} onMouseOver={(e) => e.target.style.transform='scale(1.04)'} onMouseOut={(e) => e.target.style.transform='scale(1)'} />
               </div>
 
               {/* RIGHT SIDE (Top row + Bottom wide) */}
@@ -417,7 +417,7 @@ const HomePage = () => {
                   onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 14px 28px -6px rgba(0,0,0,0.16)'; e.currentTarget.style.borderColor = '#10B981'; }}
                   onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 5px 15px -4px rgba(0,0,0,0.08)'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)'; }}
                 >
-                  <img src={import.meta.env.BASE_URL + 'gallery/healthians_admin.png'} alt="Healthians Admin Ops" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transition: 'transform 0.5s ease' }} onMouseOver={(e) => e.target.style.transform='scale(1.04)'} onMouseOut={(e) => e.target.style.transform='scale(1)'} />
+                  <img src={import.meta.env.BASE_URL + 'gallery/localhost_2500_ (2).png'} alt="Hospitality Platform" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transition: 'transform 0.5s ease' }} onMouseOver={(e) => e.target.style.transform='scale(1.04)'} onMouseOut={(e) => e.target.style.transform='scale(1)'} />
                 </div>
 
               </div>
@@ -475,7 +475,7 @@ const HomePage = () => {
         <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1.5rem', letterSpacing: '-1px' }}>Ready to scale?</h2>
         <p style={{ color: '#666', marginBottom: '3rem', fontSize: '1.1rem', maxWidth: '500px', margin: '0 auto 3rem' }}>Stop wasting time on manual processes. Let's build the systems that will power your next phase of growth.</p>
         <button className="btn btn-primary" onClick={() => navigate('/services')} style={{ fontSize: '1.1rem', padding: '1rem 2.5rem', borderRadius: '30px', margin: '0 auto', display: 'inline-flex', justifyContent: 'center' }}>
-          Explore Services
+          Areas of Expertise
         </button>
       </section>
 

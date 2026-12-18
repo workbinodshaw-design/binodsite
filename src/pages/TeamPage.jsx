@@ -33,8 +33,8 @@ const TeamPage = () => {
   return (
     <>
       <SEO 
-        title="Our Team | CastFlow Agency"
-        description="Meet the minds behind CastFlow. We are a team of elite professionals building the future."
+        title="Student Contributors | CastFlow Initiative"
+        description="Meet the student contributors behind CastFlow who collaborate, explore new technologies, and build real-world portfolio projects."
         url="/team"
       />
       <div className="page-container" style={{ paddingTop: '120px', minHeight: '100vh', background: 'var(--bg-color)' }}>
@@ -42,9 +42,9 @@ const TeamPage = () => {
           
           {/* Header Section */}
           <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 60px' }}>
-            <h1 className="section-title" style={{ fontSize: '3rem', marginBottom: '1rem' }}>Meet Our Team</h1>
+            <h1 className="section-title" style={{ fontSize: '3rem', marginBottom: '1rem' }}>Meet Our Contributors</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: '1.6' }}>
-              Meet the professionals behind CastFlow who help businesses grow through technology and digital solutions.
+              Meet the student contributors behind CastFlow who collaborate, explore new technologies, and build practical digital solutions.
             </p>
           </div>
 
@@ -63,7 +63,7 @@ const TeamPage = () => {
               <Search size={20} color="var(--text-secondary)" />
               <input 
                 type="text" 
-                placeholder="Search by Name or Employee ID..." 
+                placeholder="Search by Name or Contributor ID..."  
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
@@ -80,9 +80,9 @@ const TeamPage = () => {
             </div>
           </div>
 
-          {/* Employees Section */}
+          {/* Contributors Section */}
           <div style={{ marginBottom: '80px' }}>
-            <h2 style={{ fontSize: '2rem', marginBottom: '30px', textAlign: 'center' }}>Our Professionals</h2>
+            <h2 style={{ fontSize: '2rem', marginBottom: '30px', textAlign: 'center' }}>Student Contributors</h2>
             
             {loading ? (
               <div style={{ textAlign: 'center', padding: '50px' }}>Loading team members...</div>

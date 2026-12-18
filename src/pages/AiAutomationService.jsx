@@ -46,9 +46,9 @@ const AiAutomationService = () => {
   return (
     <>
       <SEO 
-        title="AI Automation Services & n8n Experts India"
-        description="Automate your entire business workflow with custom AI Agents, n8n, Make.com, and ChatGPT integrations. Stop doing manual work."
-        keywords="AI Automation Agency India, n8n expert, Make.com developer, AI Agent Developer, ChatGPT Integration, Business Automation"
+        title="AI Automation | CastFlow Student-Led Initiative"
+        description="Explore workflow automation, custom AI Agents, n8n, and practical AI integrations built by CastFlow contributors."
+        keywords="AI Automation, n8n workflow, Make.com, AI Agent Developer, CastFlow Initiative"
         url="/services/ai-automation"
       />
       

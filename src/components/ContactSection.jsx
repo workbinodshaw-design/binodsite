@@ -13,7 +13,7 @@ const ContactSection = () => {
           Start a Project
         </a>
         <Link to="/contact" className="btn btn-secondary" style={{ textDecoration: 'none', padding: '1rem 2.5rem', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Calendar size={18} /> Book Discovery Call
+          <Calendar size={18} /> Discuss a Project
         </Link>
       </div>
       
