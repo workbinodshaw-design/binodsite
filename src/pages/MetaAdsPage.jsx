@@ -229,7 +229,7 @@ const MetaAdsPage = () => {
         localStorage.setItem('cf_meta_last_submit', String(Date.now()));
         setSubmitted(true);
       } else {
-        setErrorMsg('Could not submit right now. Please try again or email support@castflow.in.');
+        setErrorMsg('Could not submit right now. Please try again in a moment.');
       }
     } catch (err) {
       console.error('Meta Ads Lead submit error:', err);
@@ -813,7 +813,7 @@ const MetaAdsPage = () => {
       <footer className="clutch-footer">
         <div className="clutch-wrap clutch-footer__in">
           <span>© {new Date().getFullYear()} CastFlow Agency. All rights reserved.</span>
-          <a href="mailto:support@castflow.in">support@castflow.in</a>
+          <a href="/contact">Contact Us</a>
         </div>
       </footer>
 

@@ -90,7 +90,7 @@ const DisclaimerPage = () => {
               <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem' }}>
                 We respect intellectual property rights and privacy. If you are a rights holder or authorized representative and believe any trademark, logo, screenshot, or content displayed on CastFlow requires correction, attribution, or removal, please{' '}
                 <Link to="/contact" style={{ color: '#1A73E8', textDecoration: 'underline' }}>contact us</Link>{' '}
-                or email <a href="mailto:support@castflow.in" style={{ color: '#1A73E8', textDecoration: 'none' }}>support@castflow.in</a> with relevant details, and we will review and act promptly.
+                with relevant details, and we will review and act promptly.
               </p>
             </div>
 

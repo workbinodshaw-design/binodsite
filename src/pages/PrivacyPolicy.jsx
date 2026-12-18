@@ -184,7 +184,7 @@ const PrivacyPolicy = () => {
             <div>
               <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '1rem', color: '#1A1A1A', letterSpacing: '-0.5px' }}>12. Contact</h2>
               <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem', marginBottom: '0.5rem' }}>
-                Email: <a href="mailto:support@castflow.in" style={{ color: '#1A73E8', textDecoration: 'none' }}>support@castflow.in</a>
+                Contact Form: <a href="/contact" style={{ color: '#1A73E8', textDecoration: 'none' }}>Contact Us</a>
               </p>
               <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1.05rem' }}>
                 Website: <a href="https://castflow.in" target="_blank" rel="noreferrer" style={{ color: '#1A73E8', textDecoration: 'none' }}>https://castflow.in</a>

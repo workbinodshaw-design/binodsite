@@ -13,10 +13,6 @@ const ContactWidget = () => {
           <MessageCircle size={20} />
           <span className="widget-tooltip">WhatsApp</span>
         </ProtectedWhatsAppLink>
-        <a href="mailto:support@castflow.in" className="widget-btn email" title="Email Us">
-          <Mail size={20} />
-          <span className="widget-tooltip">Email</span>
-        </a>
         <a href="tel:+919394683474" className="widget-btn phone" title="Call Us">
           <Phone size={20} />
           <span className="widget-tooltip">Call</span>
