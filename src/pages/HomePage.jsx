@@ -6,7 +6,7 @@ import SEO from '../components/SEO';
 import './HomePage.css';
 
 const galleryImages = [
-  { id: 1, src: '/gallery/astrology_1.png', title: 'Full-Stack Consulting Portal', category: 'Web App • Dashboard', alt: 'Consulting Portal Interface' },
+  { id: 1, src: '/gallery/localhost_3000_.png', title: 'Portify AI Platform', category: 'AI & SaaS • Web App', alt: 'Portify AI Interface' },
   { id: 2, src: '/gallery/runfest_desktop.png', title: 'RunFest Virtual Challenge', category: 'Sports & Event • Web Design', alt: 'RunFest Hero UI' },
   { id: 3, src: '/gallery/castflow_hero.jpg', title: 'CastFlow AI Automation Portal', category: 'SaaS & AI • Dashboard', alt: 'CastFlow Platform Interface' },
   { id: 4, src: '/gallery/localhost_2500_ (2).png', title: 'Hospitality & Booking Experience', category: 'Web Design • UI/UX', alt: 'Hospitality Platform Preview' }
@@ -381,7 +381,7 @@ const HomePage = () => {
                 onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 16px 30px -8px rgba(0,0,0,0.16)'; e.currentTarget.style.borderColor = '#38BDF8'; }}
                 onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 6px 18px -4px rgba(0,0,0,0.08)'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)'; }}
               >
-                <img src={import.meta.env.BASE_URL + 'gallery/astrology_1.png'} alt="Consulting Portal" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transition: 'transform 0.5s ease' }} onMouseOver={(e) => e.target.style.transform='scale(1.04)'} onMouseOut={(e) => e.target.style.transform='scale(1)'} />
+                <img src={import.meta.env.BASE_URL + 'gallery/localhost_3000_.png'} alt="Portify AI Platform" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transition: 'transform 0.5s ease' }} onMouseOver={(e) => e.target.style.transform='scale(1.04)'} onMouseOut={(e) => e.target.style.transform='scale(1)'} />
               </div>
 
               {/* RIGHT SIDE (Top row + Bottom wide) */}
